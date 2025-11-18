@@ -35,7 +35,7 @@ SoftDev_UCMS/
 
 ## Exercise 3 Implementation Summary
 
-This document details the implementation of Exercise 3 requirements as specified in the course documentation (Exercise_3_15112025.pdf).
+This document details the implementation of Exercise 3 requirements as specified in the course documentation ([Exercise_3_15112025.pdf](assets/Exercise_3_15112025.pdf)).
 
 ### Task 1: Data Structure Justification ✅
 
