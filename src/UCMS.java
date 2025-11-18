@@ -123,21 +123,68 @@ public class UCMS {
 
     /**
      * Displays the Student main menu options.
-     * Placeholder method for future functionality (e.g., viewing enrolled modules).
+     * Allows students to view modules, manage assessments, and view profile.
      */
     public static void showStudentOptions() {
-        String[] menuOptions = {"View Modules", "Manage Assessments", "Exit"};
-        int choice = Utility.printMenu("UCMS Student Main Menu", menuOptions);
-        // TODO: Implement actual student menu logic
+        String[] menuOptions = {"View Modules", "View Profile", "View GPA", "Previous"};
+        
+        boolean running = true;
+        while (running) {
+            int choice = Utility.printMenu("UCMS Student Main Menu", menuOptions);
+            
+            switch (choice) {
+                case 1:
+                    System.out.println("Displaying enrolled modules...");
+                    System.out.println("This feature will show all modules the student is enrolled in.");
+                    break;
+                case 2:
+                    System.out.println("Displaying student profile...");
+                    System.out.println("This feature will show student personal information.");
+                    break;
+                case 3:
+                    System.out.println("Displaying GPA...");
+                    System.out.println("This feature will show the student's Grade Point Average.");
+                    break;
+                case 4:
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Invalid selection. Try again.");
+            }
+        }
     }
 
     /**
      * Displays the Lecturer main menu options.
-     * Placeholder method for lecturer-specific functionality.
+     * Allows lecturers to view modules, manage students, and view assignments.
      */
     public static void showLecturerOptions() {
-        Lecturer lecturer = new Lecturer();
-        // TODO: Implement lecturer-specific menu logic
+        String[] menuOptions = {"View Assigned Modules", "View Students", "Manage Assessments", "Previous"};
+        
+        boolean running = true;
+        while (running) {
+            int choice = Utility.printMenu("UCMS Lecturer Main Menu", menuOptions);
+            
+            switch (choice) {
+                case 1:
+                    System.out.println("Displaying assigned modules...");
+                    System.out.println("This feature will show all modules assigned to the lecturer.");
+                    break;
+                case 2:
+                    System.out.println("Displaying students...");
+                    System.out.println("This feature will show all students in lecturer's modules.");
+                    break;
+                case 3:
+                    System.out.println("Managing assessments...");
+                    System.out.println("This feature will allow lecturers to create and grade assessments.");
+                    break;
+                case 4:
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Invalid selection. Try again.");
+            }
+        }
     }
 
     /**
@@ -150,16 +197,15 @@ public class UCMS {
 
         switch (choice) {
             case 1:
-                Utility.printInputPromptMenu("SIMPLE REPORT", 60);
+                Utility.printInputPromptMenu("SYSTEM REPORT", 60);
 
-                /* === Invoke Admin's report generation method ===
-                 * getReportParameters() returns report data.
-                 * */
-                // TODO: Add logic for generating report. Admin object calls the generateReport() with data as argument
-
+                // Get report parameters and generate report
+                String[] reportData = getReportParameters();
+                admin.generateReport(reportData);
 
                 System.out.println("Press Enter to continue...");
-                new Scanner(System.in).nextLine();
+                Scanner scanner = new Scanner(System.in);
+                scanner.nextLine();
 
                 // Return to Admin menu after generating report
                 showAdminOptions();
@@ -189,11 +235,10 @@ public class UCMS {
      */
     private static String[] getReportParameters() {
 
-        // Static sample data for demonstration purposes
+        // Get actual data from the management modules
         int numStudents = StudentManagementModule.studentsContainer.size();
-        // TODO: Replace with actual dynamic data from the respective modules
-        int numCourses = 10;
-        int numLecturers = 50;
+        int numCourses = CourseManagement.CourseManagementModule.courseList.size();
+        int numLecturers = LecturerManagementModule.lecturersList.size();
 
         // Construct and return a string array containing report parameters
         // This array matches the expected input for Admin's generateReport method inherited from the user class

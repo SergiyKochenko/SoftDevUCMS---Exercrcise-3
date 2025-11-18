@@ -82,7 +82,22 @@ public class Student extends User {
      * @param user User object containing updated information
      */
     public void updateStudent(User user) {
-        // TODO: Implement logic to update student attributes
+        if (user.getFirstname() != null && !user.getFirstname().isEmpty()) {
+            this.setFirstname(user.getFirstname());
+        }
+        if (user.getLastname() != null && !user.getLastname().isEmpty()) {
+            this.setLastname(user.getLastname());
+        }
+        if (user.getEmail() != null && !user.getEmail().isEmpty()) {
+            this.setEmail(user.getEmail());
+        }
+        if (user.getPhone() != null && !user.getPhone().isEmpty()) {
+            this.setPhone(user.getPhone());
+        }
+        if (user.getAddress() != null && !user.getAddress().isEmpty()) {
+            this.setAddress(user.getAddress());
+        }
+        System.out.println("Student information updated successfully.");
     }
 
     /**

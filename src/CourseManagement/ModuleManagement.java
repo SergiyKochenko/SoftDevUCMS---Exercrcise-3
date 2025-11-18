@@ -45,14 +45,13 @@ public class ModuleManagement {
                 showModules(admin, courseTobeManaged); // Display all modules
                 break;
             case 3:
-                updateModule(admin, courseTobeManaged); // Update module (placeholder)
+                updateModule(admin, courseTobeManaged); // Update module
                 break;
             case 4:
-                // TODO: Implement archive module functionality
+                archiveModule(admin, courseTobeManaged); // Archive module
                 break;
             case 5:
-                // TODO: Navigate back to course management menu
-                break;
+                return; // Back to course management
             default:
                 System.out.println("Invalid selection. Try again.");
                 manageModules(admin, courseTobeManaged);
@@ -154,13 +153,120 @@ public class ModuleManagement {
 
     /**
      * Updates an existing module.
-     * Currently a placeholder method; future implementation should allow
-     * the admin to modify module details.
+     * Allows admin to modify module details.
      *
      * @param admin  the User object performing the update (Admin or Lecturer)
      * @param course the Course object whose module is being updated
      */
     public static void updateModule(User admin, Course course) {
-        // TODO: Implement update functionality for modules
+        Utility.printInputPromptMenu("Update Module", 60);
+        Scanner input = new Scanner(System.in);
+        
+        if (moduleList.isEmpty()) {
+            System.out.println("No modules to update.");
+            manageModules((Admin)admin, course);
+            return;
+        }
+        
+        System.out.print("Enter module code: ");
+        String moduleCode = input.nextLine();
+        
+        Module moduleToUpdate = null;
+        for (Module module : moduleList) {
+            if (module.getModuleCode().equalsIgnoreCase(moduleCode)) {
+                moduleToUpdate = module;
+                break;
+            }
+        }
+        
+        if (moduleToUpdate == null) {
+            System.out.println("Module with code " + moduleCode + " not found.");
+            manageModules((Admin)admin, course);
+            return;
+        }
+        
+        System.out.println("Current module: " + moduleToUpdate.getModuleName());
+        
+        String[] updateOptions = {"Update Module Name", "Update Credits", "Update Level", 
+                                 "Update Semester", "Cancel"};
+        int choice = Utility.printMenu("Update Module", updateOptions);
+        
+        switch (choice) {
+            case 1:
+                System.out.print("Enter new module name: ");
+                String newName = input.nextLine();
+                moduleToUpdate.setModuleName(newName);
+                System.out.println("Module name updated successfully.");
+                break;
+            case 2:
+                System.out.print("Enter new credits: ");
+                int newCredits = input.nextInt();
+                input.nextLine();
+                moduleToUpdate.setCredits(newCredits);
+                System.out.println("Credits updated successfully.");
+                break;
+            case 3:
+                System.out.print("Enter new level: ");
+                int newLevel = input.nextInt();
+                input.nextLine();
+                moduleToUpdate.setLevel(newLevel);
+                System.out.println("Level updated successfully.");
+                break;
+            case 4:
+                System.out.print("Enter new semester: ");
+                int newSemester = input.nextInt();
+                input.nextLine();
+                moduleToUpdate.setSemester(newSemester);
+                System.out.println("Semester updated successfully.");
+                break;
+            case 5:
+                System.out.println("Update cancelled.");
+                break;
+            default:
+                System.out.println("Invalid choice.");
+        }
+        
+        manageModules((Admin)admin, course);
+    }
+    
+    /**
+     * Archives a module from the system.
+     * Removes the module from the course and module list.
+     *
+     * @param admin  the Admin object performing the operation
+     * @param course the Course object whose module is being archived
+     */
+    public static void archiveModule(Admin admin, Course course) {
+        Utility.printInputPromptMenu("Archive Module", 60);
+        Scanner input = new Scanner(System.in);
+        
+        if (moduleList.isEmpty()) {
+            System.out.println("No modules to archive.");
+            manageModules(admin, course);
+            return;
+        }
+        
+        System.out.print("Enter module code to archive: ");
+        String moduleCode = input.nextLine();
+        
+        Module moduleToArchive = null;
+        for (Module module : moduleList) {
+            if (module.getModuleCode().equalsIgnoreCase(moduleCode)) {
+                moduleToArchive = module;
+                break;
+            }
+        }
+        
+        if (moduleToArchive != null) {
+            moduleList.remove(moduleToArchive);
+            course.getModules().remove(moduleToArchive);
+            System.out.println("Module " + moduleToArchive.getModuleName() + 
+                             " (" + moduleCode + ") has been archived.");
+        } else {
+            System.out.println("Module with code " + moduleCode + " not found.");
+        }
+        
+        System.out.println("==========================================================");
+        manageModules(admin, course);
     }
 }

@@ -37,7 +37,7 @@ public class StudentManagementModule {
      */
     public static void manageStudents(Admin admin) {
 
-        String[] menuOptions = {"Add Students", "Show Students","Show Students (sorted)", "Search Student", "Remove Students", "Previous"};
+        String[] menuOptions = {"Add Students", "Show Students","Show Students (sorted)", "Search Student", "Remove Students", "Update Student", "Previous"};
 
         int choice = Utility.printMenu("Student Management", menuOptions);
 
@@ -58,6 +58,9 @@ public class StudentManagementModule {
                 removeStudents();     // Remove a student by ID
                 break;
             case 6:
+                updateStudent();      // Update student information
+                break;
+            case 7:
                 return;               // Return to previous menu
             default:
                 System.out.println("Invalid selection. Please try again.");
@@ -151,22 +154,119 @@ public class StudentManagementModule {
 
     /**
      * Removes a student from the system based on their unique student ID.
-     * Currently a placeholder method; implementation should validate input
-     * and remove the corresponding student from studentsContainer.
+     * Prompts admin for student ID and removes the matching student.
      */
     public static void removeStudents() {
+        Utility.printInputPromptMenu("Remove Student", 60);
+        Scanner scanner = new Scanner(System.in);
+        
+        if (studentsContainer.isEmpty()) {
+            System.out.println("No students to remove.");
+            return;
+        }
+        
         System.out.print("Enter Student ID: ");
-        // TODO: Implement actual removal logic
+        String studentId = scanner.nextLine();
+        
+        boolean removed = false;
+        for (int i = 0; i < studentsContainer.size(); i++) {
+            if (studentsContainer.get(i).getStudentId().equalsIgnoreCase(studentId)) {
+                Student removedStudent = studentsContainer.remove(i);
+                System.out.println("Successfully removed: " + removedStudent.getFirstname() + " " + 
+                                 removedStudent.getLastname() + " (" + studentId + ")");
+                removed = true;
+                break;
+            }
+        }
+        
+        if (!removed) {
+            System.out.println("Student with ID " + studentId + " not found.");
+        }
+        
+        System.out.println("==========================================================");
     }
 
     /**
      * Updates student information in the system.
-     * Currently a placeholder method; implementation should allow the admin
-     * to select and update student attributes such as name, address, or course.
+     * Allows the admin to select and update student attributes such as name, address, or contact info.
      */
     public static void updateStudent() {
-        System.out.print("How many students would you like to remove?: ");
-        // TODO: Implement update logic
+        Utility.printInputPromptMenu("Update Student", 60);
+        Scanner scanner = new Scanner(System.in);
+        
+        if (studentsContainer.isEmpty()) {
+            System.out.println("No students to update.");
+            return;
+        }
+        
+        System.out.print("Enter Student ID: ");
+        String studentId = scanner.nextLine();
+        
+        Student studentToUpdate = null;
+        for (Student student : studentsContainer) {
+            if (student.getStudentId().equalsIgnoreCase(studentId)) {
+                studentToUpdate = student;
+                break;
+            }
+        }
+        
+        if (studentToUpdate == null) {
+            System.out.println("Student with ID " + studentId + " not found.");
+            return;
+        }
+        
+        System.out.println("Current student information:");
+        System.out.println(studentToUpdate);
+        
+        String[] updateOptions = {"Update First Name", "Update Last Name", "Update Email", 
+                                 "Update Phone", "Update Address", "Update Date of Birth", "Cancel"};
+        int choice = Utility.printMenu("Update Student", updateOptions);
+        
+        switch (choice) {
+            case 1:
+                System.out.print("Enter new first name: ");
+                String newFirstname = scanner.nextLine();
+                studentToUpdate.setFirstname(newFirstname);
+                System.out.println("First name updated successfully.");
+                break;
+            case 2:
+                System.out.print("Enter new last name: ");
+                String newLastname = scanner.nextLine();
+                studentToUpdate.setLastname(newLastname);
+                System.out.println("Last name updated successfully.");
+                break;
+            case 3:
+                System.out.print("Enter new email: ");
+                String newEmail = scanner.nextLine();
+                studentToUpdate.setEmail(newEmail);
+                System.out.println("Email updated successfully.");
+                break;
+            case 4:
+                System.out.print("Enter new phone: ");
+                String newPhone = scanner.nextLine();
+                studentToUpdate.setPhone(newPhone);
+                System.out.println("Phone updated successfully.");
+                break;
+            case 5:
+                System.out.print("Enter new address: ");
+                String newAddress = scanner.nextLine();
+                studentToUpdate.setAddress(newAddress);
+                System.out.println("Address updated successfully.");
+                break;
+            case 6:
+                System.out.print("Enter new date of birth: ");
+                String newDob = scanner.nextLine();
+                studentToUpdate.setDateOfBirth(newDob);
+                System.out.println("Date of birth updated successfully.");
+                break;
+            case 7:
+                System.out.println("Update cancelled.");
+                return;
+            default:
+                System.out.println("Invalid choice.");
+        }
+        
+        System.out.println("==========================================================");
     }
 
 

@@ -27,6 +27,9 @@ public class Lecturer extends User {
     /** List of module names currently assigned to the lecturer */
     private ArrayList<Module> modulesTaught;
 
+    /** Tracks the total number of Lecturer objects created */
+    private static int lecturerCount;
+
     // ---------------------- CONSTRUCTORS ----------------------
 
     /** Default constructor */
@@ -52,6 +55,14 @@ public class Lecturer extends User {
         this.lecturerId = lecturerId;
         this.department = department;
         this.modulesTaught = new ArrayList<>();
+        lecturerCount++;
+    }
+
+    // ---------------------- STATIC METHODS ----------------------
+
+    /** Returns the number of Lecturer objects created */
+    public static int getLecturerCount() {
+        return lecturerCount;
     }
 
     // ---------------------- GETTERS & SETTERS ----------------------

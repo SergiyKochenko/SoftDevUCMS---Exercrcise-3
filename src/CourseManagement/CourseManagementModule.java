@@ -163,10 +163,18 @@ public class CourseManagementModule {
 
             switch (choice) {
                 case 1:
-                    // TODO: Implement course name update
+                    System.out.print("Enter new course name: ");
+                    String newCourseName = input.nextLine();
+                    searchedCourse.setCourseName(newCourseName);
+                    System.out.println("Course name updated to: " + newCourseName);
+                    updateCourse(admin);
                     break;
                 case 2:
-                    // TODO: Implement course code update
+                    System.out.print("Enter new course code: ");
+                    String newCourseCode = input.nextLine();
+                    searchedCourse.setCourseCode(newCourseCode);
+                    System.out.println("Course code updated to: " + newCourseCode);
+                    updateCourse(admin);
                     break;
                 case 3:
                     ModuleManagement.manageModules(admin, searchedCourse);
@@ -209,9 +217,36 @@ public class CourseManagementModule {
 
     /**
      * Archives a course in the system.
-     * Placeholder for future implementation.
+     * Removes the course from active course list.
      */
     public static void archiveCourse() {
-        // TODO: Implement archive functionality
+        Utility.printInputPromptMenu("Archive Course", 60);
+        Scanner input = new Scanner(System.in);
+        
+        if (courseList.isEmpty()) {
+            System.out.println("No courses to archive.");
+            return;
+        }
+        
+        System.out.print("Enter course code to archive: ");
+        String courseCode = input.nextLine();
+        
+        Course courseToArchive = null;
+        for (Course course : courseList) {
+            if (course.getCourseCode().equalsIgnoreCase(courseCode)) {
+                courseToArchive = course;
+                break;
+            }
+        }
+        
+        if (courseToArchive != null) {
+            courseList.remove(courseToArchive);
+            System.out.println("Course " + courseToArchive.getCourseName() + 
+                             " (" + courseCode + ") has been archived.");
+        } else {
+            System.out.println("Course with code " + courseCode + " not found.");
+        }
+        
+        System.out.println("==========================================================");
     }
 }
