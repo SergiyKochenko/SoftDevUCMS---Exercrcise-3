@@ -549,6 +549,539 @@ java Main
 Enter your choice: 1
 ```
 
+---
+
+## User Manual
+
+### Table of Contents
+1. [Getting Started](#getting-started)
+2. [Admin User Guide](#admin-user-guide)
+3. [Student User Guide](#student-user-guide)
+4. [Lecturer User Guide](#lecturer-user-guide)
+5. [Common Operations](#common-operations)
+6. [Troubleshooting](#troubleshooting)
+
+---
+
+### Getting Started
+
+#### Launching the Application
+1. Open your terminal/command prompt
+2. Navigate to the `src` directory
+3. Run `java Main`
+4. You will see the main role selection menu
+
+#### Role Selection
+The system supports three user roles:
+- **Admin:** Full system access for managing students, lecturers, courses, and modules
+- **Lecturer:** Access to view modules, students, and manage assessments
+- **Student:** Access to view modules, profile, and GPA
+
+---
+
+### Admin User Guide
+
+#### 1. Logging In as Admin
+1. Select option `1` (Admin) from the main menu
+2. Enter your credentials when prompted:
+   - First Name
+   - Last Name
+   - Email Address
+   - Phone Number
+   - Password
+
+#### 2. Admin Main Menu
+After successful login, you'll see:
+```
+UCMS ADMIN MAIN MENU
+============================================================
+    1. Manage Courses
+    2. Manage Students
+    3. Manage Lecturers
+    4. Reports
+    5. Exit
+```
+
+---
+
+#### 3. Managing Students
+
+**Accessing Student Management:**
+- From Admin Main Menu, select option `2`
+
+**Student Management Menu:**
+```
+STUDENT MANAGEMENT
+============================================================
+    1. Add Students
+    2. Show Students
+    3. Show Students (sorted)
+    4. Search Student
+    5. Remove Students
+    6. Update Student
+    7. Previous
+```
+
+##### 3.1 Adding Students
+1. Select option `1` (Add Students)
+2. Enter the number of students to add
+3. For each student, provide:
+   - First Name
+   - Last Name
+   - Date of Birth (format: YYYY-MM-DD)
+   - Address
+   - Phone Number
+   - Email Address
+   - Course Code
+4. Student ID is auto-generated (format: S001, S002, etc.)
+
+**Example:**
+```
+How many students would you like to add?: 1
+Enter Firstname: Serg
+Enter Lastname: Don
+Enter Date of Birth: 2000-05-15
+Enter Address: 123 Main St
+Enter Phone number: 555-1234
+Enter Email Address: serg.don@university.edu
+Enter Course Code: CS101
+```
+
+##### 3.2 Viewing Students
+- **Show All Students:** Select option `2`
+- **Show Sorted Students:** Select option `3` (sorted alphabetically by first name)
+
+##### 3.3 Searching for Students
+1. Select option `4` (Search Student)
+2. Choose search method:
+   - Option `1`: Search by Student ID
+   - Option `2`: Search by Name (supports partial matching)
+3. Enter search criteria
+4. View detailed results including:
+   - Student name and ID
+   - Email and phone
+   - Address
+   - Date of birth
+
+**Example - Search by ID:**
+```
+Search by:
+1. Student ID
+2. Name
+Enter your choice: 1
+Enter Student ID: S001
+===================== Student Found =====================
+Student: Serg Don (S001)
+Email: serg.don@university.edu
+Phone: 555-1234
+Address: 123 Main St
+Date of Birth: 2000-05-15
+```
+
+**Example - Search by Name:**
+```
+Search by:
+1. Student ID
+2. Name
+Enter your choice: 2
+Enter Student Name (first or last): Serg
+===================== Search Results =====================
+Student: Serg Don (S001)
+Student: Sergiy Ivanov (S003)
+```
+
+##### 3.4 Removing Students
+1. Select option `5` (Remove Students)
+2. Enter the Student ID to remove
+3. Confirm the removal
+4. Student is permanently removed from the system
+
+**Example:**
+```
+Enter Student ID: S001
+Successfully removed: Serg Don (S001)
+```
+
+##### 3.5 Updating Student Information
+1. Select option `6` (Update Student)
+2. Enter Student ID
+3. Choose what to update:
+   - First Name
+   - Last Name
+   - Email
+   - Phone
+   - Address
+   - Date of Birth
+4. Enter new value
+5. Confirmation message displays
+
+**Example:**
+```
+Enter Student ID: S001
+Current student information:
+Student: Serg Don (S001)
+
+UPDATE STUDENT
+============================================================
+    1. Update First Name
+    2. Update Last Name
+    3. Update Email
+    4. Update Phone
+    5. Update Address
+    6. Update Date of Birth
+    7. Cancel
+Enter your choice: 3
+Enter new email: serg.newemail@university.edu
+Email updated successfully.
+```
+
+---
+
+#### 4. Managing Lecturers
+
+**Accessing Lecturer Management:**
+- From Admin Main Menu, select option `3`
+
+**Lecturer Management Menu:**
+```
+LECTURER MANAGEMENT
+============================================================
+    1. Add Lecturer
+    2. Show Lecturers
+    3. Search Lecturer
+    4. Remove Lecturer
+    5. Update Lecturer
+    6. Previous
+```
+
+##### 4.1 Adding Lecturers
+1. Select option `1` (Add Lecturer)
+2. Enter the number of lecturers to add
+3. For each lecturer, provide:
+   - First Name
+   - Last Name
+   - Email
+   - Phone
+   - Address
+   - Department
+4. Lecturer ID is auto-generated (format: L001, L002, etc.)
+
+**Example:**
+```
+How many lecturers would you like to add?: 1
+Enter First Name: Jane
+Enter Last Name: Smith
+Enter Email: jane.smith@university.edu
+Enter Phone: 555-5678
+Enter Address: 456 College Ave
+Enter Department: Computer Science
+Lecturer Jane Smith added successfully.
+```
+
+##### 4.2 Viewing Lecturers
+- Select option `2` to view all lecturers
+- Displays: Name, ID, Department, and number of modules taught
+
+##### 4.3 Searching for Lecturers
+1. Select option `3` (Search Lecturer)
+2. Choose search method:
+   - Option `1`: Search by Lecturer ID
+   - Option `2`: Search by Name
+3. Enter search criteria
+4. View results
+
+##### 4.4 Removing Lecturers
+1. Select option `4` (Remove Lecturer)
+2. Enter Lecturer ID
+3. Lecturer is removed from the system
+
+##### 4.5 Updating Lecturer Information
+1. Select option `5` (Update Lecturer)
+2. Enter Lecturer ID
+3. Choose what to update:
+   - First Name
+   - Last Name
+   - Email
+   - Phone
+   - Address
+   - Department
+4. Enter new value
+
+---
+
+#### 5. Managing Courses
+
+**Accessing Course Management:**
+- From Admin Main Menu, select option `1`
+
+**Course Management Menu:**
+```
+COURSE MANAGEMENT MENU
+============================================================
+    1. Add Course
+    2. Update Course
+    3. Archive Course
+    4. Back
+```
+
+##### 5.1 Adding Courses
+1. Select option `1` (Add Course)
+2. Enter Course Name (e.g., "Computer Science")
+3. Enter Course Code (e.g., "CS")
+4. Option to add another course or return to menu
+
+**Example:**
+```
+Enter Course Name: Computer Science
+Enter Course Code: CS
+Do you want to add another course? Y/N: N
+```
+
+##### 5.2 Updating Courses
+1. Select option `2` (Update Course)
+2. Enter Course Code to update
+3. View current course information
+4. Choose update option:
+   - Update Course Name
+   - Update Course Code
+   - Manage Modules
+   - Back
+
+**Example:**
+```
+Enter course Code: CS
+COURSE INFORMATION
+============================================================
+Course Code      : CS
+Course Name      : Computer Science
+Course Modules   : 5
+Enrollment       : 25
+
+COURSE UPDATE MENU
+============================================================
+    1. Update Course Name
+    2. Update Course Code
+    3. Manage Modules
+    4. Back
+```
+
+##### 5.3 Managing Modules
+From the Course Update Menu, select option `3` to manage modules:
+
+**Module Management Menu:**
+```
+MODULE MANAGEMENT MENU
+============================================================
+    1. Add Module
+    2. Show Modules
+    3. Update Module
+    4. Archive Module
+    5. Back to Course Management
+```
+
+**Adding Modules:**
+1. Select option `1`
+2. Enter module details:
+   - Module Code (e.g., "CS101")
+   - Module Title (e.g., "Introduction to Programming")
+   - Module Level (e.g., 1, 2, 3)
+   - Module Semester (e.g., 1 or 2)
+   - Path to Module Outline File
+   - Credits (e.g., 3, 4, 6)
+3. Option to add more modules
+
+**Updating Modules:**
+1. Select option `3`
+2. Enter Module Code
+3. Choose what to update:
+   - Module Name
+   - Credits
+   - Level
+   - Semester
+
+**Archiving Modules:**
+1. Select option `4`
+2. Enter Module Code to archive
+3. Module is removed from the course
+
+##### 5.4 Archiving Courses
+1. Select option `3` (Archive Course)
+2. Enter Course Code
+3. Course is removed from active courses
+
+---
+
+#### 6. Generating Reports
+
+**Accessing Reports:**
+- From Admin Main Menu, select option `4`
+
+**Reports Menu:**
+```
+REPORTS MENU
+============================================================
+    1. Generate Report
+    2. Exit
+```
+
+**Generating a System Report:**
+1. Select option `1`
+2. View comprehensive system statistics:
+   - Total number of courses
+   - Total number of students
+   - Total number of lecturers
+   - Report generated by (Admin name)
+   - Timestamp of report generation
+
+**Example Report:**
+```
+============================================================
+              SYSTEM REPORT
+============================================================
+Total Courses    : 10
+Total Students   : 150
+Total Lecturers  : 25
+------------------------------------------------------------
+Report generated by: John Admin
+Date: 2025-11-18 14:30:45
+============================================================
+```
+
+---
+
+### Student User Guide
+
+#### Accessing Student Features
+1. Select option `3` (Student) from the main menu
+2. Navigate through the student menu
+
+**Student Main Menu:**
+```
+UCMS STUDENT MAIN MENU
+============================================================
+    1. View Modules
+    2. View Profile
+    3. View GPA
+    4. Previous
+```
+
+#### Available Features:
+- **View Modules:** See all enrolled courses and modules
+- **View Profile:** Display personal information
+- **View GPA:** Check current Grade Point Average
+- **Previous:** Return to role selection menu
+
+---
+
+### Lecturer User Guide
+
+#### Accessing Lecturer Features
+1. Select option `2` (Lecturer) from the main menu
+2. Navigate through the lecturer menu
+
+**Lecturer Main Menu:**
+```
+UCMS LECTURER MAIN MENU
+============================================================
+    1. View Assigned Modules
+    2. View Students
+    3. Manage Assessments
+    4. Previous
+```
+
+#### Available Features:
+- **View Assigned Modules:** See all modules you're teaching
+- **View Students:** Display students in your modules
+- **Manage Assessments:** Create and grade assessments
+- **Previous:** Return to role selection menu
+
+---
+
+### Common Operations
+
+#### Navigation Tips
+- **Menu Selection:** Enter the number corresponding to your choice
+- **Going Back:** Most menus have a "Previous" or "Back" option
+- **Exiting:** Select "Exit" from main menus or press Ctrl+C
+
+#### Input Guidelines
+- **Student/Lecturer IDs:** Case-insensitive (S001 = s001)
+- **Names:** Support spaces and special characters
+- **Dates:** Use format YYYY-MM-DD (e.g., 2000-05-15)
+- **Email:** Standard email format (user@domain.com)
+- **Phone:** Any format accepted (555-1234, 555.1234, etc.)
+
+#### Search Tips
+- **Partial Name Search:** Enter any part of first or last name
+- **Case-Insensitive:** Searches work regardless of case
+- **Multiple Results:** Name searches may return multiple matches
+- **ID Search:** Returns exact match only
+
+---
+
+### Troubleshooting
+
+#### Common Issues and Solutions
+
+**Issue: "Student with ID X not found"**
+- **Solution:** Verify the Student ID is correct (format: S001, S002)
+- Check if student exists using "Show Students" option
+
+**Issue: "No students to display"**
+- **Solution:** Add students first using "Add Students" option
+- System starts with empty database
+
+**Issue: "Resource leak" warnings in IDE**
+- **Solution:** These are acceptable in console applications
+- Scanner resources are managed by the JVM
+
+**Issue: Menu not displaying correctly**
+- **Solution:** Ensure terminal supports UTF-8 characters
+- Try running in different terminal (PowerShell vs CMD)
+
+**Issue: Data lost after closing application**
+- **Solution:** This is expected behavior - no persistence implemented
+- Data exists only during runtime (in-memory storage)
+
+**Issue: Invalid input crashes application**
+- **Solution:** Enter valid numbers for menu choices
+- Follow input format guidelines for each field
+
+#### Getting Help
+- Review this user manual for detailed instructions
+- Check the [README.md](README.md) for technical details
+- Verify Java version: `java -version` (requires JDK 8+)
+
+---
+
+### Quick Reference Guide
+
+#### Admin Quick Commands
+| Action | Menu Path |
+|--------|-----------|
+| Add Student | Admin → Manage Students (2) → Add Students (1) |
+| Search Student | Admin → Manage Students (2) → Search Student (4) |
+| Add Lecturer | Admin → Manage Lecturers (3) → Add Lecturer (1) |
+| Add Course | Admin → Manage Courses (1) → Add Course (1) |
+| Generate Report | Admin → Reports (4) → Generate Report (1) |
+| Update Student | Admin → Manage Students (2) → Update Student (6) |
+
+#### Student Quick Commands
+| Action | Menu Path |
+|--------|-----------|
+| View Modules | Student → View Modules (1) |
+| View Profile | Student → View Profile (2) |
+| Check GPA | Student → View GPA (3) |
+
+#### Lecturer Quick Commands
+| Action | Menu Path |
+|--------|-----------|
+| View Modules | Lecturer → View Assigned Modules (1) |
+| View Students | Lecturer → View Students (2) |
+| Manage Assessments | Lecturer → Manage Assessments (3) |
+
+---
+
 ## Testing Scenarios
 
 ### Test Case 1: Add Students
