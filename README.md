@@ -1,7 +1,48 @@
 # UCMS - University Course Management System
 
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Project Structure](#project-structure)
+- [Exercise 3 Implementation Summary](#exercise-3-implementation-summary)
+  - [Task 1: Data Structure Justification](#task-1-data-structure-justification-)
+  - [Task 2: Search Student Functionality](#task-2-search-student-functionality-)
+  - [Task 3: Show Students (Sorted) Functionality](#task-3-show-students-sorted-functionality-)
+  - [Task 4: Menu Integration](#task-4-menu-integration-)
+- [Additional Implementations (Beyond Exercise 3)](#additional-implementations-beyond-exercise-3)
+  - [Comprehensive Input Validation System](#comprehensive-input-validation-system-)
+  - [Complete Student Management](#complete-student-management-)
+  - [Complete Lecturer Management](#complete-lecturer-management-)
+  - [Complete Course Management](#complete-course-management-)
+  - [Complete Module Management](#complete-module-management-)
+  - [Complete Admin Functions](#complete-admin-functions-)
+  - [System Report Generation](#system-report-generation-)
+  - [Student & Lecturer User Interfaces](#student--lecturer-user-interfaces-)
+- [System Features](#system-features)
+  - [Admin Features](#admin-features)
+  - [Student Features](#student-features)
+  - [Lecturer Features](#lecturer-features)
+- [Technical Implementation Details](#technical-implementation-details)
+- [Compilation and Execution](#compilation-and-execution)
+- [User Manual](#user-manual)
+- [Testing Scenarios](#testing-scenarios)
+- [Known Issues and Limitations](#known-issues-and-limitations)
+- [Code Statistics](#code-statistics)
+- [Development Timeline](#development-timeline)
+- [Best Practices Followed](#best-practices-followed)
+- [Project Completion Status](#project-completion-status)
+- [Conclusion](#conclusion)
+- [References](#references)
+- [Author Information](#author-information)
+- [License](#license)
+- [Appendix: Code Snippets](#appendix-code-snippets)
+
+---
+
 ## Project Overview
 The University Course Management System (UCMS) is a comprehensive Java-based application designed to manage students, lecturers, and courses within an educational institution. The system provides role-based access control with dedicated interfaces for Admins, Lecturers, and Students.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ## Project Structure
 ```
@@ -32,6 +73,10 @@ SoftDev_UCMS/
 │       └── Utility.java                    # System-wide utility functions
 └── README.md                               # This file
 ```
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
 
 ## Exercise 3 Implementation Summary
 
@@ -64,6 +109,8 @@ public static ArrayList<Student> studentsContainer = new ArrayList<>();
   - **Iteration Support:** Easy iteration using enhanced for-loops and iterators
   - **Sorting Capabilities:** Can be sorted in-place or copied and sorted without complex algorithms
   - **Memory Efficiency:** Better memory utilization compared to LinkedList for typical student management operations
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ### Task 2: Search Student Functionality ✅
 
@@ -177,6 +224,8 @@ public static void searchStudent() {
 - **Time Complexity:** O(n) where n is the number of students in the system
 - **Space Complexity:** O(1) - only using temporary variables for search criteria
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ### Task 3: Show Students (Sorted) Functionality ✅
 
 **Location:** `src/UserManagement/StudentManagementModule.java` (Lines 241-276)
@@ -260,6 +309,8 @@ public static void showStudentsSorted() {
 2. **Selection Sort:** Similar complexity, but bubble sort is more intuitive for teaching purposes
 3. **Merge Sort:** Better performance, but added complexity not necessary for typical student list sizes
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ### Task 4: Menu Integration ✅
 
 **Location:** `src/UserManagement/StudentManagementModule.java` (Lines 44-67)
@@ -336,6 +387,10 @@ public static void manageStudents(Admin admin) {
 4. Added "Update Student" functionality (option 6)
 5. Shifted "Previous" to option 7
 6. Updated switch cases to call appropriate methods
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
 
 ## Additional Implementations (Beyond Exercise 3)
 
@@ -576,6 +631,8 @@ How many students would you like to add? (1-100): 5
 - Create validation logging for audit trails
 - Add batch validation for multiple inputs
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ### Complete Student Management ✅
 
 **Remove Students:**
@@ -595,6 +652,8 @@ How many students would you like to add? (1-100): 5
 - Search and select student by ID
 - Display current information before update
 - Validate student exists
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ### Complete Lecturer Management ✅
 
@@ -619,6 +678,8 @@ LECTURER MANAGEMENT
     6. Previous
 ```
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ### Complete Course Management ✅
 
 **Location:** `src/CourseManagement/CourseManagementModule.java`
@@ -627,6 +688,8 @@ LECTURER MANAGEMENT
 1. **Update Course Name:** Modify course name with validation
 2. **Update Course Code:** Change course code with validation
 3. **Archive Course:** Remove courses from active list
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ### Complete Module Management ✅
 
@@ -640,6 +703,8 @@ LECTURER MANAGEMENT
    - Update Semester
 2. **Archive Module:** Remove modules from courses and system
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ### Complete Admin Functions ✅
 
 **Location:** `src/UserManagement/Admin.java`
@@ -650,6 +715,8 @@ LECTURER MANAGEMENT
 3. **updateCourse():** Update course details in course list
 4. **getCourses():** Retrieve and display all courses
 5. **generateReport():** Generate formatted system reports with live statistics
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ### System Report Generation ✅
 
@@ -664,6 +731,8 @@ LECTURER MANAGEMENT
   - Admin name who generated report
   - Timestamp of report generation
 - Integration with Admin's generateReport() method
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ### Student & Lecturer User Interfaces ✅
 
@@ -686,6 +755,10 @@ UCMS LECTURER MAIN MENU
     3. Manage Assessments
     4. Previous
 ```
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
 
 ## System Features
 
@@ -730,6 +803,10 @@ UCMS LECTURER MAIN MENU
 - Manage assessments
 - Access lecturer dashboard
 
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
 ## Technical Implementation Details
 
 ### Design Patterns Used
@@ -755,6 +832,10 @@ UCMS LECTURER MAIN MENU
 - Separation of concerns
 - DRY (Don't Repeat Yourself) principle
 - Single Responsibility Principle
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
 
 ## Compilation and Execution
 
@@ -785,6 +866,8 @@ java Main
 ************************************************************
 Enter your choice: 1
 ```
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ---
 
@@ -1317,6 +1400,8 @@ UCMS LECTURER MAIN MENU
 | View Students | Lecturer → View Students (2) |
 | Manage Assessments | Lecturer → Manage Assessments (3) |
 
+[↑ Back to Table of Contents](#table-of-contents)
+
 ---
 
 ## Testing Scenarios
@@ -1348,6 +1433,10 @@ UCMS LECTURER MAIN MENU
 2. Select "Show Students (sorted)" (Option 3)
 3. Verify students are displayed in alphabetical order by first name
 
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
 ## Known Issues and Limitations
 
 ### Current Limitations
@@ -1363,6 +1452,10 @@ UCMS LECTURER MAIN MENU
 4. Implement unit tests for all modules
 5. Create GUI interface using JavaFX or Swing
 6. Add data export functionality (CSV, PDF reports)
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
 
 ## Code Statistics
 
@@ -1388,6 +1481,10 @@ UCMS LECTURER MAIN MENU
 - **User Interfaces:** 3 menus (Admin, Student, Lecturer)
 - **Total Methods:** 35+ functional methods
 
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
 ## Development Timeline
 
 ### Exercise 3 Implementation
@@ -1412,6 +1509,10 @@ UCMS LECTURER MAIN MENU
 
 ### Grand Total Development Time: ~7.5 hours
 
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
 ## Best Practices Followed
 
 1. **Code Documentation:** Comprehensive JavaDoc comments for all public methods
@@ -1424,6 +1525,10 @@ UCMS LECTURER MAIN MENU
 8. **Consistent Formatting:** Uniform code style throughout the project
 9. **Menu-Driven Design:** Intuitive navigation with clear menu structures
 10. **Data Validation:** Input validation and error messages for user actions
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
 
 ## Project Completion Status
 
@@ -1450,6 +1555,10 @@ UCMS LECTURER MAIN MENU
 - [ ] Attendance tracking
 - [ ] Grade management system
 
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
 ## Conclusion
 
 This UCMS project demonstrates a complete university management system with full CRUD operations across all major entities (Students, Lecturers, Courses, Modules). The system successfully implements all Exercise 3 requirements and extends far beyond with comprehensive management capabilities. The codebase follows Java best practices, includes extensive documentation, and provides an intuitive menu-driven interface for all user roles.
@@ -1471,6 +1580,10 @@ This UCMS project demonstrates a complete university management system with full
 6. **Code Reusability:** Utility methods for common operations
 7. **Maintainability:** Well-structured code that's easy to understand and modify
 
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
 ## References
 
 ### Course Materials
@@ -1483,6 +1596,10 @@ This UCMS project demonstrates a complete university management system with full
 - Effective Java by Joshua Bloch
 - Clean Code by Robert C. Martin
 
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
 ## Author Information
 
 - **Project:** University Course Management System (UCMS)
@@ -1490,9 +1607,15 @@ This UCMS project demonstrates a complete university management system with full
 - **Date:** November 18, 2025
 - **Course:** Software Development
 
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
 ## License
 
 This project is developed for educational purposes as part of coursework.
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ---
 
@@ -1526,6 +1649,8 @@ StudentManagementModule
 Utility
 └── Provides: printMenu(), printInputPromptMenu()
 ```
+
+[↑ Back to Table of Contents](#table-of-contents)
 
 ---
 
