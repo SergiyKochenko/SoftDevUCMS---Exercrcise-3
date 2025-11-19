@@ -20,14 +20,49 @@ import Utilities.Utility;
  */
 public class UCMS {
 
+    // ANSI Color codes for terminal output
+    public static final String RESET = "\u001B[0m";
+    public static final String GREEN = "\u001B[32m";
+    public static final String RED = "\u001B[31m";
+    public static final String BLUE = "\u001B[34m";
+    public static final String YELLOW = "\u001B[33m";
+    public static final String ORANGE = "\u001B[38;5;208m";
+    public static final String CYAN = "\u001B[36m";
+    public static final String WHITE = "\u001B[37m";
+    public static final String BOLD = "\u001B[1m";
+    public static final String DIM = "\u001B[2m";
+    public static final String MAGENTA = "\u001B[35m";
+    public static final String BRIGHT_GREEN = "\u001B[92m";
+    public static final String BRIGHT_BLUE = "\u001B[94m";
+    public static final String BRIGHT_CYAN = "\u001B[96m";
+
     /** Reference to the currently logged-in Admin object. */
     private static Admin admin;
+
+    /**
+     * Prints a colorful ASCII art banner for UCMS
+     */
+    private static void printBanner() {
+        System.out.println();
+        System.out.println(BRIGHT_CYAN + "╔═══════════════════════════════════════════════════════════════════════╗" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + BRIGHT_GREEN + "   ██╗   ██╗ ██████╗███╗   ███╗███████╗                               " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + BRIGHT_GREEN + "   ██║   ██║██╔════╝████╗ ████║██╔════╝                               " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + YELLOW + "   ██║   ██║██║     ██╔████╔██║███████╗                               " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + YELLOW + "   ██║   ██║██║     ██║╚██╔╝██║╚════██║                               " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + ORANGE + "   ╚██████╔╝╚██████╗██║ ╚═╝ ██║███████║                               " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + ORANGE + "    ╚═════╝  ╚═════╝╚═╝     ╚═╝╚══════╝                               " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + CYAN + "                                                                       " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + WHITE + "          " + BOLD + ">> UNIVERSITY COURSE MANAGEMENT SYSTEM <<" + RESET + WHITE + "              " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "╚═══════════════════════════════════════════════════════════════════════╝" + RESET);
+        System.out.println();
+    }
 
     /**
      * Determines the user role (Admin, Lecturer, or Student)
      * and directs them to the appropriate menu interface.
      */
     public static void determineRole() {
+        printBanner(); // Display the banner when starting the application
         String[] roles = {"Admin", "Lecturer", "Student", "Exit"};
         boolean running = true;
 
