@@ -131,7 +131,7 @@ public class UCMS {
         // Keep admin logged in until they choose to logout
         boolean stayLoggedIn = true;
         while (stayLoggedIn) {
-            String[] menuOptions = {"Manage Courses", "Manage Students", "Manage Lecturers", "Reports", "Logout"};
+            String[] menuOptions = {"Manage Courses", "Manage Modules", "Manage Students", "Manage Lecturers", "Reports", "Logout"};
             int choice = Utility.printMenu("UCMS Admin Main Menu", menuOptions);
 
             switch (choice) {
@@ -139,15 +139,18 @@ public class UCMS {
                     CourseManagementModule.courseManagement(admin);
                     break;
                 case 2:
-                    StudentManagementModule.manageStudents(admin);
+                    manageModulesMenu(admin);
                     break;
                 case 3:
-                    LecturerManagementModule.manageLecturers(admin);
+                    StudentManagementModule.manageStudents(admin);
                     break;
                 case 4:
-                    showReportOptions();
+                    LecturerManagementModule.manageLecturers(admin);
                     break;
                 case 5:
+                    showReportOptions();
+                    break;
+                case 6:
                     System.out.println(YELLOW + "\n✓ Logged out successfully. Returning to role selection..." + RESET);
                     admin = null; // Clear admin session
                     stayLoggedIn = false;
@@ -156,6 +159,53 @@ public class UCMS {
                     System.out.println("Invalid selection. Try again.");
             }
         }
+    }
+
+    /**
+     * Displays a menu to select a course and manage its modules.
+     */
+    private static void manageModulesMenu(Admin admin) {
+        if (CourseManagementModule.courseList.isEmpty()) {
+            System.out.println("\n" + YELLOW + "⚠ No courses available in the system." + RESET);
+            System.out.println("Please create a course first from 'Manage Courses' menu.");
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        // Display available courses
+        System.out.println("\n" + BRIGHT_CYAN + "╔══════════════════════════════════════════════════════════╗" + RESET);
+        System.out.println(BRIGHT_CYAN + "║              SELECT COURSE TO MANAGE MODULES             ║" + RESET);
+        System.out.println(BRIGHT_CYAN + "╠══════════════════════════════════════════════════════════╣" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + RESET);
+        
+        int index = 1;
+        for (var course : CourseManagementModule.courseList) {
+            String courseLine = "  " + index + ". " + course.getCourseCode() + " - " + course.getCourseName();
+            int moduleCount = (course.getModules() != null) ? course.getModules().size() : 0;
+            courseLine += " (" + moduleCount + " modules)";
+            System.out.println(BRIGHT_CYAN + "║" + RESET + courseLine);
+            index++;
+        }
+        
+        System.out.println(BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "  " + index + ". Back to Admin Menu");
+        System.out.println(BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "╚══════════════════════════════════════════════════════════╝" + RESET);
+        
+        int choice = Utility.getValidMenuChoice(1, index);
+        
+        if (choice == index) {
+            // Back option selected
+            return;
+        }
+        
+        // Get selected course
+        Course selectedCourse = CourseManagementModule.courseList.get(choice - 1);
+        
+        // Display course info and manage modules
+        CourseManagementModule.displayCourseInfo(selectedCourse);
+        ModuleManagement.manageModules(admin, selectedCourse);
     }
 
     /**
