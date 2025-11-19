@@ -233,8 +233,21 @@ public class UCMS {
                     Utility.waitForEnter();
                     break;
                 case 2:
-                    System.out.println("Displaying students...");
-                    System.out.println("This feature will show all students in lecturer's modules.");
+                    System.out.println("\n--- All Students in System ---");
+                    if (StudentManagementModule.studentsContainer.isEmpty()) {
+                        System.out.println("No students found in the system.");
+                    } else {
+                        System.out.println("Total Students: " + StudentManagementModule.studentsContainer.size());
+                        System.out.println();
+                        for (Student student : StudentManagementModule.studentsContainer) {
+                            System.out.println("Student ID: " + student.getStudentId());
+                            System.out.println("Name: " + student.getFirstname() + " " + student.getLastname());
+                            System.out.println("Email: " + student.getEmail());
+                            System.out.println("Phone: " + student.getPhone());
+                            System.out.println("Course Code: " + (student.getCourse() != null ? student.getCourse().getCourseCode() : "Not enrolled"));
+                            System.out.println("---");
+                        }
+                    }
                     System.out.println("\nPress Enter to continue...");
                     Utility.waitForEnter();
                     break;
