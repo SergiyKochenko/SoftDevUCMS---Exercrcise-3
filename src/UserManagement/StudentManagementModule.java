@@ -1,7 +1,6 @@
 package UserManagement;
 
 import CourseManagement.Course;
-import java.util.Scanner;
 import Utilities.Utility;
 
 /**
@@ -78,39 +77,25 @@ public class StudentManagementModule {
     public static void addStudents(Admin admin) {
         Utility.printInputPromptMenu("Add Students", 60);
 
-        Scanner scanner = new Scanner(System.in);
-
-        // Prompt for the number of students to add
-        System.out.print("How many students would you like to add?: ");
-        int studentCount = scanner.nextInt();
-        scanner.nextLine(); // Consume the leftover newline
+        // Prompt for the number of students to add with validation
+        int studentCount = Utility.getValidInt("How many students would you like to add?: ", 1, 100);
 
         // Loop to collect details for each student
         for (int i = 1; i <= studentCount; i++) {
 
+            System.out.println("\n--- Student " + i + " of " + studentCount + " ---");
+            
             // Generate a unique student ID
             String studentID = "S00" + Student.getStudentCount();
 
-            System.out.print("Enter Firstname: ");
-            String firstname = scanner.nextLine();
-
-            System.out.print("Enter Lastname: ");
-            String lastname = scanner.nextLine();
-
-            System.out.print("Enter Date of Birth: ");
-            String dateOfBirth = scanner.nextLine();
-
-            System.out.print("Enter Address: ");
-            String address = scanner.nextLine();
-
-            System.out.print("Enter Phone number: ");
-            String phone = scanner.nextLine();
-
-            System.out.print("Enter Email Address: ");
-            String email = scanner.nextLine();
-
-            System.out.print("Enter Course Code: ");
-            String course = scanner.nextLine();
+            // Get validated inputs
+            String firstname = Utility.getValidName("Enter Firstname: ");
+            String lastname = Utility.getValidName("Enter Lastname: ");
+            String dateOfBirth = Utility.getValidDate("Enter Date of Birth (YYYY-MM-DD): ");
+            String address = Utility.getNonEmptyString("Enter Address: ");
+            String phone = Utility.getValidPhone("Enter Phone number: ");
+            String email = Utility.getValidEmail("Enter Email Address: ");
+            String course = Utility.getNonEmptyString("Enter Course Code: ");
 
             try {
                 // Create new Student object
@@ -121,16 +106,13 @@ public class StudentManagementModule {
                 );
 
                 // Add student to container via admin's addUser method
-                studentsContainer.add(newStudent);
-                studentsContainer.remove(newStudent);
-                boolean isFound = studentsContainer.contains(newStudent);
-
                 admin.addUser(newStudent, studentsContainer);
+                System.out.println("✓ Student " + firstname + " " + lastname + " (" + studentID + ") added successfully!");
 
             } catch (IllegalArgumentException e) {
                 // Handle invalid input and allow re-entry
-                System.out.println(e.getMessage());
-                addStudents(admin);
+                System.out.println("Error: " + e.getMessage());
+                i--; // Retry this student
             }
 
             System.out.println("===================================================");
@@ -158,21 +140,19 @@ public class StudentManagementModule {
      */
     public static void removeStudents() {
         Utility.printInputPromptMenu("Remove Student", 60);
-        Scanner scanner = new Scanner(System.in);
         
         if (studentsContainer.isEmpty()) {
             System.out.println("No students to remove.");
             return;
         }
         
-        System.out.print("Enter Student ID: ");
-        String studentId = scanner.nextLine();
+        String studentId = Utility.getNonEmptyString("Enter Student ID: ");
         
         boolean removed = false;
         for (int i = 0; i < studentsContainer.size(); i++) {
             if (studentsContainer.get(i).getStudentId().equalsIgnoreCase(studentId)) {
                 Student removedStudent = studentsContainer.remove(i);
-                System.out.println("Successfully removed: " + removedStudent.getFirstname() + " " + 
+                System.out.println("✓ Successfully removed: " + removedStudent.getFirstname() + " " + 
                                  removedStudent.getLastname() + " (" + studentId + ")");
                 removed = true;
                 break;
@@ -180,7 +160,7 @@ public class StudentManagementModule {
         }
         
         if (!removed) {
-            System.out.println("Student with ID " + studentId + " not found.");
+            System.out.println("✗ Student with ID " + studentId + " not found.");
         }
         
         System.out.println("==========================================================");
@@ -192,15 +172,13 @@ public class StudentManagementModule {
      */
     public static void updateStudent() {
         Utility.printInputPromptMenu("Update Student", 60);
-        Scanner scanner = new Scanner(System.in);
         
         if (studentsContainer.isEmpty()) {
             System.out.println("No students to update.");
             return;
         }
         
-        System.out.print("Enter Student ID: ");
-        String studentId = scanner.nextLine();
+        String studentId = Utility.getNonEmptyString("Enter Student ID: ");
         
         Student studentToUpdate = null;
         for (Student student : studentsContainer) {
@@ -211,12 +189,16 @@ public class StudentManagementModule {
         }
         
         if (studentToUpdate == null) {
-            System.out.println("Student with ID " + studentId + " not found.");
+            System.out.println("✗ Student with ID " + studentId + " not found.");
             return;
         }
         
-        System.out.println("Current student information:");
+        System.out.println("\nCurrent student information:");
         System.out.println(studentToUpdate);
+        System.out.println("Email: " + studentToUpdate.getEmail());
+        System.out.println("Phone: " + studentToUpdate.getPhone());
+        System.out.println("Address: " + studentToUpdate.getAddress());
+        System.out.println("Date of Birth: " + studentToUpdate.getDateOfBirth());
         
         String[] updateOptions = {"Update First Name", "Update Last Name", "Update Email", 
                                  "Update Phone", "Update Address", "Update Date of Birth", "Cancel"};
@@ -224,40 +206,34 @@ public class StudentManagementModule {
         
         switch (choice) {
             case 1:
-                System.out.print("Enter new first name: ");
-                String newFirstname = scanner.nextLine();
+                String newFirstname = Utility.getValidName("Enter new first name: ");
                 studentToUpdate.setFirstname(newFirstname);
-                System.out.println("First name updated successfully.");
+                System.out.println("✓ First name updated successfully.");
                 break;
             case 2:
-                System.out.print("Enter new last name: ");
-                String newLastname = scanner.nextLine();
+                String newLastname = Utility.getValidName("Enter new last name: ");
                 studentToUpdate.setLastname(newLastname);
-                System.out.println("Last name updated successfully.");
+                System.out.println("✓ Last name updated successfully.");
                 break;
             case 3:
-                System.out.print("Enter new email: ");
-                String newEmail = scanner.nextLine();
+                String newEmail = Utility.getValidEmail("Enter new email: ");
                 studentToUpdate.setEmail(newEmail);
-                System.out.println("Email updated successfully.");
+                System.out.println("✓ Email updated successfully.");
                 break;
             case 4:
-                System.out.print("Enter new phone: ");
-                String newPhone = scanner.nextLine();
+                String newPhone = Utility.getValidPhone("Enter new phone: ");
                 studentToUpdate.setPhone(newPhone);
-                System.out.println("Phone updated successfully.");
+                System.out.println("✓ Phone updated successfully.");
                 break;
             case 5:
-                System.out.print("Enter new address: ");
-                String newAddress = scanner.nextLine();
+                String newAddress = Utility.getNonEmptyString("Enter new address: ");
                 studentToUpdate.setAddress(newAddress);
-                System.out.println("Address updated successfully.");
+                System.out.println("✓ Address updated successfully.");
                 break;
             case 6:
-                System.out.print("Enter new date of birth: ");
-                String newDob = scanner.nextLine();
+                String newDob = Utility.getValidDate("Enter new date of birth (YYYY-MM-DD): ");
                 studentToUpdate.setDateOfBirth(newDob);
-                System.out.println("Date of birth updated successfully.");
+                System.out.println("✓ Date of birth updated successfully.");
                 break;
             case 7:
                 System.out.println("Update cancelled.");
@@ -279,22 +255,16 @@ public class StudentManagementModule {
      */
     public static void searchStudent() {
         Utility.printInputPromptMenu("Search Student", 60);
-        Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Search by:");
-        System.out.println("1. Student ID");
-        System.out.println("2. Name");
-        System.out.print("Enter your choice: ");
-        int searchChoice = scanner.nextInt();
-        scanner.nextLine(); // Consume newline
+        String[] searchOptions = {"Student ID", "Name"};
+        int searchChoice = Utility.printMenu("Search by", searchOptions);
 
         boolean found = false;
 
         switch (searchChoice) {
             case 1:
                 // Search by Student ID
-                System.out.print("Enter Student ID: ");
-                String searchId = scanner.nextLine();
+                String searchId = Utility.getNonEmptyString("Enter Student ID: ");
 
                 for (Student student : studentsContainer) {
                     if (student.getStudentId().equalsIgnoreCase(searchId)) {
@@ -312,8 +282,7 @@ public class StudentManagementModule {
 
             case 2:
                 // Search by Name (first or last name)
-                System.out.print("Enter Student Name (first or last): ");
-                String searchName = scanner.nextLine().toLowerCase();
+                String searchName = Utility.getNonEmptyString("Enter Student Name (first or last): ").toLowerCase();
 
                 System.out.println("===================== Search Results =====================");
                 for (Student student : studentsContainer) {

@@ -1,7 +1,6 @@
 package UserManagement;
 
 import java.util.ArrayList;
-import java.util.Scanner;
 import Utilities.Utility;
 
 /**
@@ -59,38 +58,28 @@ public class LecturerManagementModule {
      */
     public static void addLecturer(Admin admin) {
         Utility.printInputPromptMenu("Add Lecturer", 60);
-        Scanner scanner = new Scanner(System.in);
         
-        System.out.print("How many lecturers would you like to add?: ");
-        int lecturerCount = scanner.nextInt();
-        scanner.nextLine();
+        // Validate lecturer count
+        int lecturerCount = Utility.getValidInt("How many lecturers would you like to add? (1-50): ", 1, 50);
         
         for (int i = 1; i <= lecturerCount; i++) {
+            System.out.println("\n--- Adding Lecturer " + i + " of " + lecturerCount + " ---");
+            
             String lecturerId = "L00" + Lecturer.getLecturerCount();
             
-            System.out.print("Enter First Name: ");
-            String firstname = scanner.nextLine();
-            
-            System.out.print("Enter Last Name: ");
-            String lastname = scanner.nextLine();
-            
-            System.out.print("Enter Email: ");
-            String email = scanner.nextLine();
-            
-            System.out.print("Enter Phone: ");
-            String phone = scanner.nextLine();
-            
-            System.out.print("Enter Address: ");
-            String address = scanner.nextLine();
-            
-            System.out.print("Enter Department: ");
-            String department = scanner.nextLine();
+            // Validate all inputs
+            String firstname = Utility.getValidName("Enter First Name: ");
+            String lastname = Utility.getValidName("Enter Last Name: ");
+            String email = Utility.getValidEmail("Enter Email: ");
+            String phone = Utility.getValidPhone("Enter Phone: ");
+            String address = Utility.getNonEmptyString("Enter Address: ");
+            String department = Utility.getNonEmptyString("Enter Department: ");
             
             Lecturer newLecturer = new Lecturer(firstname, lastname, email, "", 
                                                address, phone, lecturerId, department);
             
             admin.addUser(newLecturer, lecturersList);
-            System.out.println("Lecturer " + firstname + " " + lastname + " added successfully.");
+            System.out.println("✓ Lecturer " + firstname + " " + lastname + " added successfully with ID: " + lecturerId);
             System.out.println("===================================================");
         }
         
@@ -119,21 +108,15 @@ public class LecturerManagementModule {
      */
     public static void searchLecturer() {
         Utility.printInputPromptMenu("Search Lecturer", 60);
-        Scanner scanner = new Scanner(System.in);
         
-        System.out.println("Search by:");
-        System.out.println("1. Lecturer ID");
-        System.out.println("2. Name");
-        System.out.print("Enter your choice: ");
-        int searchChoice = scanner.nextInt();
-        scanner.nextLine();
+        String[] searchOptions = {"Lecturer ID", "Name"};
+        int searchChoice = Utility.printMenu("Search by", searchOptions);
         
         boolean found = false;
         
         switch (searchChoice) {
             case 1:
-                System.out.print("Enter Lecturer ID: ");
-                String searchId = scanner.nextLine();
+                String searchId = Utility.getNonEmptyString("Enter Lecturer ID: ");
                 
                 for (Lecturer lecturer : lecturersList) {
                     if (lecturer.getLecturerId().equalsIgnoreCase(searchId)) {
@@ -149,8 +132,7 @@ public class LecturerManagementModule {
                 break;
                 
             case 2:
-                System.out.print("Enter Lecturer Name: ");
-                String searchName = scanner.nextLine().toLowerCase();
+                String searchName = Utility.getNonEmptyString("Enter Lecturer Name (first or last): ").toLowerCase();
                 
                 System.out.println("===================== Search Results =====================");
                 for (Lecturer lecturer : lecturersList) {
@@ -181,21 +163,19 @@ public class LecturerManagementModule {
      */
     public static void removeLecturer() {
         Utility.printInputPromptMenu("Remove Lecturer", 60);
-        Scanner scanner = new Scanner(System.in);
         
         if (lecturersList.isEmpty()) {
             System.out.println("No lecturers to remove.");
             return;
         }
         
-        System.out.print("Enter Lecturer ID: ");
-        String lecturerId = scanner.nextLine();
+        String lecturerId = Utility.getNonEmptyString("Enter Lecturer ID: ");
         
         boolean removed = false;
         for (int i = 0; i < lecturersList.size(); i++) {
             if (lecturersList.get(i).getLecturerId().equalsIgnoreCase(lecturerId)) {
                 Lecturer removedLecturer = lecturersList.remove(i);
-                System.out.println("Successfully removed: " + removedLecturer.getFirstname() + " " +
+                System.out.println("✓ Successfully removed: " + removedLecturer.getFirstname() + " " +
                                  removedLecturer.getLastname() + " (" + lecturerId + ")");
                 removed = true;
                 break;
@@ -214,15 +194,13 @@ public class LecturerManagementModule {
      */
     public static void updateLecturer() {
         Utility.printInputPromptMenu("Update Lecturer", 60);
-        Scanner scanner = new Scanner(System.in);
         
         if (lecturersList.isEmpty()) {
             System.out.println("No lecturers to update.");
             return;
         }
         
-        System.out.print("Enter Lecturer ID: ");
-        String lecturerId = scanner.nextLine();
+        String lecturerId = Utility.getNonEmptyString("Enter Lecturer ID: ");
         
         Lecturer lecturerToUpdate = null;
         for (Lecturer lecturer : lecturersList) {
@@ -246,40 +224,34 @@ public class LecturerManagementModule {
         
         switch (choice) {
             case 1:
-                System.out.print("Enter new first name: ");
-                String newFirstname = scanner.nextLine();
+                String newFirstname = Utility.getValidName("Enter new first name: ");
                 lecturerToUpdate.setFirstname(newFirstname);
-                System.out.println("First name updated successfully.");
+                System.out.println("✓ First name updated successfully.");
                 break;
             case 2:
-                System.out.print("Enter new last name: ");
-                String newLastname = scanner.nextLine();
+                String newLastname = Utility.getValidName("Enter new last name: ");
                 lecturerToUpdate.setLastname(newLastname);
-                System.out.println("Last name updated successfully.");
+                System.out.println("✓ Last name updated successfully.");
                 break;
             case 3:
-                System.out.print("Enter new email: ");
-                String newEmail = scanner.nextLine();
+                String newEmail = Utility.getValidEmail("Enter new email: ");
                 lecturerToUpdate.setEmail(newEmail);
-                System.out.println("Email updated successfully.");
+                System.out.println("✓ Email updated successfully.");
                 break;
             case 4:
-                System.out.print("Enter new phone: ");
-                String newPhone = scanner.nextLine();
+                String newPhone = Utility.getValidPhone("Enter new phone: ");
                 lecturerToUpdate.setPhone(newPhone);
-                System.out.println("Phone updated successfully.");
+                System.out.println("✓ Phone updated successfully.");
                 break;
             case 5:
-                System.out.print("Enter new address: ");
-                String newAddress = scanner.nextLine();
+                String newAddress = Utility.getNonEmptyString("Enter new address: ");
                 lecturerToUpdate.setAddress(newAddress);
-                System.out.println("Address updated successfully.");
+                System.out.println("✓ Address updated successfully.");
                 break;
             case 6:
-                System.out.print("Enter new department: ");
-                String newDepartment = scanner.nextLine();
+                String newDepartment = Utility.getNonEmptyString("Enter new department: ");
                 lecturerToUpdate.setDepartment(newDepartment);
-                System.out.println("Department updated successfully.");
+                System.out.println("✓ Department updated successfully.");
                 break;
             case 7:
                 System.out.println("Update cancelled.");

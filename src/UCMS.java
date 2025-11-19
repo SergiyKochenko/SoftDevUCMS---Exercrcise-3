@@ -2,8 +2,6 @@ import CourseManagement.CourseManagementModule;
 import UserManagement.*;
 import Utilities.Utility;
 
-import java.util.Scanner;
-
 /**
  * UCMS (University Course Management System)
  * ---------------------------------------------------------
@@ -64,25 +62,17 @@ public class UCMS {
      */
     public static boolean login() {
         Utility.printInputPromptMenu("Admin Login", 60);
-        Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter First Name: ");
-        String adminFirstname = sc.nextLine();
-        //
-        System.out.print("Enter Last Name: ");
-        String adminLastname = sc.nextLine();
-
-        System.out.print("Enter Email Address: ");
-        String adminEmail = sc.nextLine();
-
-        System.out.print("Enter Phone Number: ");
-        String adminPhoneNumber = sc.nextLine();
-
-        System.out.print("Enter Password: ");
-        String adminPassword = sc.nextLine();
+        String adminFirstname = Utility.getValidName("Enter First Name: ");
+        String adminLastname = Utility.getValidName("Enter Last Name: ");
+        String adminEmail = Utility.getValidEmail("Enter Email Address: ");
+        String adminPhoneNumber = Utility.getValidPhone("Enter Phone Number: ");
+        String adminPassword = Utility.getNonEmptyString("Enter Password: ");
 
         // Create a new Admin object for the current session
         admin = new Admin(adminFirstname, adminLastname, adminEmail, adminPassword, "", adminPhoneNumber);
+        
+        System.out.println("✓ Login successful! Welcome, " + adminFirstname + " " + adminLastname);
 
         return true;
     }
@@ -203,9 +193,8 @@ public class UCMS {
                 String[] reportData = getReportParameters();
                 admin.generateReport(reportData);
 
-                System.out.println("Press Enter to continue...");
-                Scanner scanner = new Scanner(System.in);
-                scanner.nextLine();
+                System.out.println("\nPress Enter to continue...");
+                Utility.getNonEmptyString("");
 
                 // Return to Admin menu after generating report
                 showAdminOptions();

@@ -6,7 +6,6 @@ import Utilities.Utility;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 /**
  * ModuleManagement
@@ -85,8 +84,7 @@ public class ModuleManagement {
 
         // Wait for user to press Enter before returning to menu
         System.out.println("Press any key to continue...");
-        Scanner scanner = new Scanner(System.in);
-        scanner.nextLine();
+        Utility.getNonEmptyString("");
 
         // Return to module management menu
         manageModules(admin, course);
@@ -100,7 +98,6 @@ public class ModuleManagement {
      * @param course the Course object to which modules are being added
      */
     public static void addModule(Admin admin, Course course) {
-        Scanner input = new Scanner(System.in);
         boolean hasModuleToAdd = true;
         String title = "ADD MODULE";
         int menuWidth = 60;
@@ -109,25 +106,12 @@ public class ModuleManagement {
             // Display input prompt
             Utility.printInputPromptMenu(title, menuWidth);
 
-            System.out.print("Enter module code: ");
-            String moduleCode = input.nextLine();
-
-            System.out.print("Enter module title: ");
-            String moduleTitle = input.nextLine();
-
-            System.out.print("Enter module level: ");
-            int moduleLevel = input.nextInt();
-
-            System.out.print("Enter module semester: ");
-            int moduleSemester = input.nextInt();
-            input.nextLine(); // Consume leftover newline
-
-            System.out.print("Enter path to Module outline file: ");
-            String moduleOutline = input.nextLine();
-
-            System.out.print("Enter credits: ");
-            int moduleCredits = input.nextInt();
-            input.nextLine(); // Consume leftover newline
+            String moduleCode = Utility.getValidCode("Enter module code (2-10 uppercase alphanumeric): ");
+            String moduleTitle = Utility.getNonEmptyString("Enter module title: ");
+            int moduleLevel = Utility.getValidInt("Enter module level (1-10): ", 1, 10);
+            int moduleSemester = Utility.getValidInt("Enter module semester (1-12): ", 1, 12);
+            String moduleOutline = Utility.getNonEmptyString("Enter path to Module outline file: ");
+            int moduleCredits = Utility.getValidInt("Enter credits (1-30): ", 1, 30);
 
             // Create new Module object
             Module module = new Module(moduleCode, moduleTitle, course.getCourseCode(),
@@ -137,13 +121,10 @@ public class ModuleManagement {
 
             // Add module to data structure via Admin
             admin.addModule(module, course, moduleList);
+            System.out.println("✓ Module " + moduleTitle + " (" + moduleCode + ") added successfully!");
 
             // Prompt if admin wants to add another module
-            System.out.print("Do you want to add another module? Y/N: ");
-            String choice = input.nextLine();
-            if (choice.equalsIgnoreCase("N")) {
-                hasModuleToAdd = false;
-            }
+            hasModuleToAdd = Utility.getYesNoResponse("Do you want to add another module? (Y/N): ");
 
         } while (hasModuleToAdd);
 
@@ -160,7 +141,6 @@ public class ModuleManagement {
      */
     public static void updateModule(User admin, Course course) {
         Utility.printInputPromptMenu("Update Module", 60);
-        Scanner input = new Scanner(System.in);
         
         if (moduleList.isEmpty()) {
             System.out.println("No modules to update.");
@@ -168,8 +148,7 @@ public class ModuleManagement {
             return;
         }
         
-        System.out.print("Enter module code: ");
-        String moduleCode = input.nextLine();
+        String moduleCode = Utility.getNonEmptyString("Enter module code: ");
         
         Module moduleToUpdate = null;
         for (Module module : moduleList) {
@@ -193,31 +172,24 @@ public class ModuleManagement {
         
         switch (choice) {
             case 1:
-                System.out.print("Enter new module name: ");
-                String newName = input.nextLine();
+                String newName = Utility.getNonEmptyString("Enter new module name: ");
                 moduleToUpdate.setModuleName(newName);
-                System.out.println("Module name updated successfully.");
+                System.out.println("✓ Module name updated successfully.");
                 break;
             case 2:
-                System.out.print("Enter new credits: ");
-                int newCredits = input.nextInt();
-                input.nextLine();
+                int newCredits = Utility.getValidInt("Enter new credits (1-30): ", 1, 30);
                 moduleToUpdate.setCredits(newCredits);
-                System.out.println("Credits updated successfully.");
+                System.out.println("✓ Credits updated successfully.");
                 break;
             case 3:
-                System.out.print("Enter new level: ");
-                int newLevel = input.nextInt();
-                input.nextLine();
+                int newLevel = Utility.getValidInt("Enter new level (1-10): ", 1, 10);
                 moduleToUpdate.setLevel(newLevel);
-                System.out.println("Level updated successfully.");
+                System.out.println("✓ Level updated successfully.");
                 break;
             case 4:
-                System.out.print("Enter new semester: ");
-                int newSemester = input.nextInt();
-                input.nextLine();
+                int newSemester = Utility.getValidInt("Enter new semester (1-12): ", 1, 12);
                 moduleToUpdate.setSemester(newSemester);
-                System.out.println("Semester updated successfully.");
+                System.out.println("✓ Semester updated successfully.");
                 break;
             case 5:
                 System.out.println("Update cancelled.");
@@ -238,7 +210,6 @@ public class ModuleManagement {
      */
     public static void archiveModule(Admin admin, Course course) {
         Utility.printInputPromptMenu("Archive Module", 60);
-        Scanner input = new Scanner(System.in);
         
         if (moduleList.isEmpty()) {
             System.out.println("No modules to archive.");
@@ -246,8 +217,7 @@ public class ModuleManagement {
             return;
         }
         
-        System.out.print("Enter module code to archive: ");
-        String moduleCode = input.nextLine();
+        String moduleCode = Utility.getNonEmptyString("Enter module code to archive: ");
         
         Module moduleToArchive = null;
         for (Module module : moduleList) {
@@ -260,7 +230,7 @@ public class ModuleManagement {
         if (moduleToArchive != null) {
             moduleList.remove(moduleToArchive);
             course.getModules().remove(moduleToArchive);
-            System.out.println("Module " + moduleToArchive.getModuleName() + 
+            System.out.println("✓ Module " + moduleToArchive.getModuleName() + 
                              " (" + moduleCode + ") has been archived.");
         } else {
             System.out.println("Module with code " + moduleCode + " not found.");

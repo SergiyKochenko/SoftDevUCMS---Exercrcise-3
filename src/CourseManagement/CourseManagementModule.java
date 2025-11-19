@@ -1,7 +1,6 @@
 package CourseManagement;
 
 import java.util.ArrayList;
-import java.util.Scanner;
 import UserManagement.Admin;
 import Utilities.Utility;
 
@@ -79,7 +78,6 @@ public class CourseManagementModule {
      * @param admin the Admin object responsible for adding courses
      */
     public static void addNewCourse(Admin admin) {
-        Scanner input = new Scanner(System.in);
         boolean addAnotherCourse = true;
         String title = "ADD COURSE";
         int menuWidth = 60;
@@ -88,22 +86,14 @@ public class CourseManagementModule {
             // Display menu title using utility function
             Utility.printInputPromptMenu(title, menuWidth);
 
-            System.out.print("Enter Course Name: ");
-            String courseName = input.nextLine();
-
-            System.out.print("Enter Course Code: ");
-            String courseCode = input.nextLine();
+            String courseName = Utility.getNonEmptyString("Enter Course Name: ");
+            String courseCode = Utility.getValidCode("Enter Course Code (2-10 uppercase alphanumeric): ");
 
             // Create a new Course object and add it via Admin's method
             admin.addCourse(new Course(courseCode, courseName), courseList);
+            System.out.println("✓ Course " + courseName + " (" + courseCode + ") added successfully!");
 
-            System.out.print("Do you want to add another course? Y/N: ");
-            String answer = input.nextLine();
-
-            // Continue adding courses if user enters 'Y'
-            if (!answer.equalsIgnoreCase("Y")) {
-                addAnotherCourse = false;
-            }
+            addAnotherCourse = Utility.getYesNoResponse("Do you want to add another course? (Y/N): ");
 
             System.out.println(); // Add spacing between iterations
         } while (addAnotherCourse);
@@ -146,10 +136,8 @@ public class CourseManagementModule {
         int menuWidth = 60;
 
         Utility.printInputPromptMenu(title, menuWidth);
-        Scanner input = new Scanner(System.in);
 
-        System.out.print("Enter course Code: ");
-        String courseCode = input.nextLine();
+        String courseCode = Utility.getNonEmptyString("Enter course Code: ");
 
         Course searchedCourse = searchCourse(courseCode);
 
@@ -163,17 +151,15 @@ public class CourseManagementModule {
 
             switch (choice) {
                 case 1:
-                    System.out.print("Enter new course name: ");
-                    String newCourseName = input.nextLine();
+                    String newCourseName = Utility.getNonEmptyString("Enter new course name: ");
                     searchedCourse.setCourseName(newCourseName);
-                    System.out.println("Course name updated to: " + newCourseName);
+                    System.out.println("✓ Course name updated to: " + newCourseName);
                     updateCourse(admin);
                     break;
                 case 2:
-                    System.out.print("Enter new course code: ");
-                    String newCourseCode = input.nextLine();
+                    String newCourseCode = Utility.getValidCode("Enter new course code (2-10 uppercase alphanumeric): ");
                     searchedCourse.setCourseCode(newCourseCode);
-                    System.out.println("Course code updated to: " + newCourseCode);
+                    System.out.println("✓ Course code updated to: " + newCourseCode);
                     updateCourse(admin);
                     break;
                 case 3:
@@ -221,15 +207,13 @@ public class CourseManagementModule {
      */
     public static void archiveCourse() {
         Utility.printInputPromptMenu("Archive Course", 60);
-        Scanner input = new Scanner(System.in);
         
         if (courseList.isEmpty()) {
             System.out.println("No courses to archive.");
             return;
         }
         
-        System.out.print("Enter course code to archive: ");
-        String courseCode = input.nextLine();
+        String courseCode = Utility.getNonEmptyString("Enter course code to archive: ");
         
         Course courseToArchive = null;
         for (Course course : courseList) {
@@ -241,7 +225,7 @@ public class CourseManagementModule {
         
         if (courseToArchive != null) {
             courseList.remove(courseToArchive);
-            System.out.println("Course " + courseToArchive.getCourseName() + 
+            System.out.println("✓ Course " + courseToArchive.getCourseName() + 
                              " (" + courseCode + ") has been archived.");
         } else {
             System.out.println("Course with code " + courseCode + " not found.");
