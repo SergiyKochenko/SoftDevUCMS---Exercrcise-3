@@ -178,8 +178,21 @@ public class UCMS {
             
             switch (choice) {
                 case 1:
-                    System.out.println("Displaying enrolled modules...");
-                    System.out.println("This feature will show all modules the student is enrolled in.");
+                    System.out.println("\n--- Enrolled Modules ---");
+                    if (currentStudent.getCourse() == null) {
+                        System.out.println("You are not enrolled in any course yet.");
+                    } else {
+                        System.out.println("Course: " + currentStudent.getCourse().getCourseName());
+                        System.out.println("Course Code: " + currentStudent.getCourse().getCourseCode());
+                        if (currentStudent.getCourse().getModules() == null || currentStudent.getCourse().getModules().isEmpty()) {
+                            System.out.println("No modules available for this course.");
+                        } else {
+                            System.out.println("\nModules:");
+                            for (var module : currentStudent.getCourse().getModules()) {
+                                System.out.println("  - " + module.getModuleName() + " (" + module.getModuleCode() + ")");
+                            }
+                        }
+                    }
                     System.out.println("\nPress Enter to continue...");
                     Utility.waitForEnter();
                     break;
@@ -227,8 +240,11 @@ public class UCMS {
             
             switch (choice) {
                 case 1:
-                    System.out.println("Displaying assigned modules...");
-                    System.out.println("This feature will show all modules assigned to the lecturer.");
+                    System.out.println("\n--- Assigned Modules ---");
+                    System.out.println("Displaying modules assigned to you...");
+                    // Note: This requires lecturer authentication and module assignment system
+                    System.out.println("Feature requires lecturer login system to be implemented.");
+                    System.out.println("Similar to Student authentication, Lecturer ID would be needed.");
                     System.out.println("\nPress Enter to continue...");
                     Utility.waitForEnter();
                     break;
@@ -252,8 +268,11 @@ public class UCMS {
                     Utility.waitForEnter();
                     break;
                 case 3:
-                    System.out.println("Managing assessments...");
-                    System.out.println("This feature will allow lecturers to create and grade assessments.");
+                    System.out.println("\n--- Manage Assessments ---");
+                    System.out.println("Assessment management system...");
+                    // Note: This requires assessment infrastructure to be implemented
+                    System.out.println("Feature requires Assessment class and management system.");
+                    System.out.println("Would allow creating, viewing, and grading assessments.");
                     System.out.println("\nPress Enter to continue...");
                     Utility.waitForEnter();
                     break;
