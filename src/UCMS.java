@@ -151,6 +151,25 @@ public class UCMS {
      * Allows students to view modules, manage assessments, and view profile.
      */
     public static void showStudentOptions() {
+        // Ask for Student ID to identify which student is logging in
+        String studentId = Utility.getNonEmptyString("Enter your Student ID: ");
+        
+        // Find the student
+        Student currentStudent = null;
+        for (Student student : StudentManagementModule.studentsContainer) {
+            if (student.getStudentId().equalsIgnoreCase(studentId)) {
+                currentStudent = student;
+                break;
+            }
+        }
+        
+        if (currentStudent == null) {
+            System.out.println("✗ Student ID not found. Returning to main menu.");
+            return;
+        }
+        
+        System.out.println("✓ Welcome, " + currentStudent.getFirstname() + " " + currentStudent.getLastname() + "!\n");
+        
         String[] menuOptions = {"View Modules", "View Profile", "View GPA", "Previous"};
         
         boolean running = true;
@@ -161,14 +180,30 @@ public class UCMS {
                 case 1:
                     System.out.println("Displaying enrolled modules...");
                     System.out.println("This feature will show all modules the student is enrolled in.");
+                    System.out.println("\nPress Enter to continue...");
+                    Utility.waitForEnter();
                     break;
                 case 2:
-                    System.out.println("Displaying student profile...");
-                    System.out.println("This feature will show student personal information.");
+                    System.out.println("\n--- Student Profile ---");
+                    try {
+                        currentStudent.displayProfile();
+                    } catch (Exception e) {
+                        // Fallback if displayProfile throws exception (e.g., missing picture file)
+                        System.out.println("Student ID: " + currentStudent.getStudentId());
+                        System.out.println("Name: " + currentStudent.getFirstname() + " " + currentStudent.getLastname());
+                        System.out.println("Email: " + currentStudent.getEmail());
+                        System.out.println("Phone: " + currentStudent.getPhone());
+                        System.out.println("Address: " + currentStudent.getAddress());
+                        System.out.println("Date of Birth: " + currentStudent.getDateOfBirth());
+                    }
+                    System.out.println("\nPress Enter to continue...");
+                    Utility.waitForEnter();
                     break;
                 case 3:
-                    System.out.println("Displaying GPA...");
-                    System.out.println("This feature will show the student's Grade Point Average.");
+                    System.out.println("\n--- Student GPA ---");
+                    currentStudent.viewResults();
+                    System.out.println("\nPress Enter to continue...");
+                    Utility.waitForEnter();
                     break;
                 case 4:
                     running = false;
@@ -194,14 +229,20 @@ public class UCMS {
                 case 1:
                     System.out.println("Displaying assigned modules...");
                     System.out.println("This feature will show all modules assigned to the lecturer.");
+                    System.out.println("\nPress Enter to continue...");
+                    Utility.waitForEnter();
                     break;
                 case 2:
                     System.out.println("Displaying students...");
                     System.out.println("This feature will show all students in lecturer's modules.");
+                    System.out.println("\nPress Enter to continue...");
+                    Utility.waitForEnter();
                     break;
                 case 3:
                     System.out.println("Managing assessments...");
                     System.out.println("This feature will allow lecturers to create and grade assessments.");
+                    System.out.println("\nPress Enter to continue...");
+                    Utility.waitForEnter();
                     break;
                 case 4:
                     running = false;
