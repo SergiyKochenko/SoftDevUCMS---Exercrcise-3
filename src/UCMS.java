@@ -38,6 +38,7 @@ public class UCMS {
     public static final String BRIGHT_GREEN = "\u001B[92m";
     public static final String BRIGHT_BLUE = "\u001B[94m";
     public static final String BRIGHT_CYAN = "\u001B[96m";
+    public static final String BRIGHT_YELLOW = "\u001B[93m";
 
     /** Reference to the currently logged-in Admin object. */
     private static Admin admin;
@@ -384,9 +385,44 @@ public class UCMS {
     private static void createAssessment() {
         System.out.println("\n--- Create New Assessment ---");
         
-        // Check if there are modules available
+        // Check if there are courses available
         if (CourseManagementModule.courseList.isEmpty()) {
-            System.out.println("No courses available in the system. Please create courses first.");
+            System.out.println(YELLOW + "⚠ No courses available in the system." + RESET);
+            System.out.println("To create assessments, you need to:");
+            System.out.println("  1. Login as Admin");
+            System.out.println("  2. Go to Course Management");
+            System.out.println("  3. Add a course");
+            System.out.println("  4. Add modules to that course");
+            System.out.println();
+            System.out.println("Would you like to see a quick guide on setting up courses and modules?");
+            boolean showGuide = Utility.getYesNoResponse("Show guide? (Y/N): ");
+            
+            if (showGuide) {
+                displayCourseModuleGuide();
+            }
+            
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        // Check if there are modules available in any course
+        boolean hasModules = false;
+        for (var course : CourseManagementModule.courseList) {
+            if (course.getModules() != null && !course.getModules().isEmpty()) {
+                hasModules = true;
+                break;
+            }
+        }
+
+        if (!hasModules) {
+            System.out.println(YELLOW + "⚠ No modules available in any course." + RESET);
+            System.out.println("Courses exist but have no modules yet.");
+            System.out.println("To add modules:");
+            System.out.println("  1. Login as Admin");
+            System.out.println("  2. Go to Course Management → Update Course");
+            System.out.println("  3. Select 'Manage Modules'");
+            System.out.println("  4. Add modules to the course");
             System.out.println("\nPress Enter to continue...");
             Utility.waitForEnter();
             return;
@@ -397,7 +433,7 @@ public class UCMS {
         
         // Check if ID already exists
         if (AssessmentManagement.findAssessmentById(assessmentId) != null) {
-            System.out.println(RED + "Assessment with ID " + assessmentId + " already exists!" + RESET);
+            System.out.println(RED + "✗ Assessment with ID " + assessmentId + " already exists!" + RESET);
             System.out.println("\nPress Enter to continue...");
             Utility.waitForEnter();
             return;
@@ -410,24 +446,28 @@ public class UCMS {
         String type = typeOptions[typeChoice - 1];
 
         // Show available modules
-        System.out.println("\n--- Available Modules ---");
-        int moduleIndex = 1;
+        System.out.println("\n" + BRIGHT_CYAN + "╔══════════════════════════════════════════════════════════╗" + RESET);
+        System.out.println(BRIGHT_CYAN + "║              AVAILABLE MODULES                           ║" + RESET);
+        System.out.println(BRIGHT_CYAN + "╠══════════════════════════════════════════════════════════╣" + RESET);
+        
+        int moduleCount = 0;
         for (var course : CourseManagementModule.courseList) {
             if (course.getModules() != null && !course.getModules().isEmpty()) {
-                System.out.println("\nCourse: " + course.getCourseName() + " (" + course.getCourseCode() + ")");
+                System.out.println(BRIGHT_CYAN + "║" + RESET);
+                String courseHeader = "  Course: " + course.getCourseName() + " (" + course.getCourseCode() + ")";
+                System.out.println(BRIGHT_CYAN + "║" + RESET + BRIGHT_YELLOW + courseHeader + RESET);
+                
                 for (var module : course.getModules()) {
-                    System.out.println("  " + moduleIndex + ". " + module.getModuleCode() + " - " + module.getModuleName());
-                    moduleIndex++;
+                    moduleCount++;
+                    String moduleInfo = "    • " + module.getModuleCode() + " - " + module.getModuleName();
+                    System.out.println(BRIGHT_CYAN + "║" + RESET + "  " + moduleInfo);
                 }
             }
         }
-
-        if (moduleIndex == 1) {
-            System.out.println("No modules available. Please create modules first.");
-            System.out.println("\nPress Enter to continue...");
-            Utility.waitForEnter();
-            return;
-        }
+        
+        System.out.println(BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "╚══════════════════════════════════════════════════════════╝" + RESET);
+        System.out.println();
 
         String moduleCode = Utility.getNonEmptyString("Enter Module Code: ");
         CourseManagement.Module selectedModule = null;
@@ -446,7 +486,7 @@ public class UCMS {
         }
 
         if (selectedModule == null) {
-            System.out.println(RED + "Module not found!" + RESET);
+            System.out.println(RED + "✗ Module not found!" + RESET);
             System.out.println("\nPress Enter to continue...");
             Utility.waitForEnter();
             return;
@@ -457,7 +497,7 @@ public class UCMS {
         try {
             date = LocalDate.parse(dateStr, DateTimeFormatter.ISO_LOCAL_DATE);
         } catch (DateTimeParseException e) {
-            System.out.println(RED + "Invalid date format! Using today's date." + RESET);
+            System.out.println(YELLOW + "⚠ Invalid date format! Using today's date." + RESET);
             date = LocalDate.now();
         }
 
@@ -467,16 +507,59 @@ public class UCMS {
         Assessment assessment = new Assessment(assessmentId, title, type, selectedModule, date, totalMarks);
         AssessmentManagement.addAssessment(assessment);
 
-        System.out.println(GREEN + "✓ Assessment created successfully!" + RESET);
-        System.out.println("ID: " + assessmentId);
-        System.out.println("Title: " + title);
-        System.out.println("Type: " + type);
-        System.out.println("Module: " + selectedModule.getModuleCode());
-        System.out.println("Date: " + date);
-        System.out.println("Total Marks: " + totalMarks);
+        System.out.println();
+        System.out.println(BRIGHT_GREEN + "╔══════════════════════════════════════════════════════════╗" + RESET);
+        System.out.println(BRIGHT_GREEN + "║          ✓ ASSESSMENT CREATED SUCCESSFULLY               ║" + RESET);
+        System.out.println(BRIGHT_GREEN + "╠══════════════════════════════════════════════════════════╣" + RESET);
+        System.out.println(BRIGHT_GREEN + "║" + RESET + " ID: " + assessmentId);
+        System.out.println(BRIGHT_GREEN + "║" + RESET + " Title: " + title);
+        System.out.println(BRIGHT_GREEN + "║" + RESET + " Type: " + type);
+        System.out.println(BRIGHT_GREEN + "║" + RESET + " Module: " + selectedModule.getModuleCode() + " - " + selectedModule.getModuleName());
+        System.out.println(BRIGHT_GREEN + "║" + RESET + " Date: " + date);
+        System.out.println(BRIGHT_GREEN + "║" + RESET + " Total Marks: " + totalMarks);
+        System.out.println(BRIGHT_GREEN + "╚══════════════════════════════════════════════════════════╝" + RESET);
 
         System.out.println("\nPress Enter to continue...");
         Utility.waitForEnter();
+    }
+
+    /**
+     * Displays a guide on how to set up courses and modules.
+     */
+    private static void displayCourseModuleGuide() {
+        System.out.println();
+        System.out.println(BRIGHT_CYAN + "╔══════════════════════════════════════════════════════════╗" + RESET);
+        System.out.println(BRIGHT_CYAN + "║        COURSE & MODULE SETUP GUIDE                       ║" + RESET);
+        System.out.println(BRIGHT_CYAN + "╠══════════════════════════════════════════════════════════╣" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + RESET + " " + BRIGHT_YELLOW + "Step 1: Add a Course" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Return to main menu");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Select 'Admin' role");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Choose 'Course Management'");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Select 'Add Course'");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Enter course name (e.g., Computer Science)");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Enter course code (e.g., CS)");
+        System.out.println(BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + RESET + " " + BRIGHT_YELLOW + "Step 2: Add Modules to Course" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • From Course Management, choose 'Update Course'");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Enter the course code you just created");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Select 'Manage Modules'");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Choose 'Add Module'");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Enter module details:");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "     - Module Code (e.g., CS101)");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "     - Module Name (e.g., Introduction to Programming)");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "     - Level (e.g., 1, 2, 3)");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "     - Semester (e.g., 1, 2)");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "     - Credits (e.g., 15, 20, 30)");
+        System.out.println(BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + RESET + " " + BRIGHT_YELLOW + "Step 3: Create Assessments" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Return to Lecturer menu");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Choose 'Manage Assessments'");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Select 'Create New Assessment'");
+        System.out.println(BRIGHT_CYAN + "║" + RESET + "   • Now you can create assessments for the modules!");
+        System.out.println(BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "╚══════════════════════════════════════════════════════════╝" + RESET);
+        System.out.println();
     }
 
     /**
