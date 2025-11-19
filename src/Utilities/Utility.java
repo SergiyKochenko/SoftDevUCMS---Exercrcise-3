@@ -20,6 +20,28 @@ import java.time.format.DateTimeParseException;
  */
 public class Utility {
 
+    // ANSI Color codes for beautiful terminal output
+    public static final String RESET = "\u001B[0m";
+    public static final String BLACK = "\u001B[30m";
+    public static final String RED = "\u001B[31m";
+    public static final String GREEN = "\u001B[32m";
+    public static final String YELLOW = "\u001B[33m";
+    public static final String BLUE = "\u001B[34m";
+    public static final String MAGENTA = "\u001B[35m";
+    public static final String CYAN = "\u001B[36m";
+    public static final String WHITE = "\u001B[37m";
+    public static final String BRIGHT_BLACK = "\u001B[90m";
+    public static final String BRIGHT_RED = "\u001B[91m";
+    public static final String BRIGHT_GREEN = "\u001B[92m";
+    public static final String BRIGHT_YELLOW = "\u001B[93m";
+    public static final String BRIGHT_BLUE = "\u001B[94m";
+    public static final String BRIGHT_MAGENTA = "\u001B[95m";
+    public static final String BRIGHT_CYAN = "\u001B[96m";
+    public static final String BRIGHT_WHITE = "\u001B[97m";
+    public static final String BOLD = "\u001B[1m";
+    public static final String UNDERLINE = "\u001B[4m";
+    public static final String ORANGE = "\u001B[38;5;208m";
+
     // Regular expression patterns for validation
     private static final Pattern EMAIL_PATTERN = Pattern.compile(
         "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
@@ -45,23 +67,37 @@ public class Utility {
     public static int printMenu(String title, String[] options) {
         int menuWidth = 60; // Total width of menu border
 
-        // Print top border
-        System.out.println("=".repeat(menuWidth));
+        System.out.println(); // Add spacing
+        
+        // Print top border with color
+        System.out.println(BRIGHT_CYAN + "╔" + "═".repeat(menuWidth - 2) + "╗" + RESET);
 
-        // Center and print the title
-        int padding = (menuWidth - title.length()) / 2;
-        System.out.printf("%" + padding + "s%s%n", "", title.toUpperCase());
+        // Center and print the title with color and styling
+        int padding = (menuWidth - title.length() - 2) / 2;
+        System.out.print(BRIGHT_CYAN + "║" + RESET);
+        System.out.print(" ".repeat(padding));
+        System.out.print(BOLD + BRIGHT_YELLOW + title.toUpperCase() + RESET);
+        System.out.print(" ".repeat(menuWidth - title.length() - padding - 2));
+        System.out.println(BRIGHT_CYAN + "║" + RESET);
 
-        // Print bottom border
-        System.out.println("=".repeat(menuWidth));
+        // Print separator line
+        System.out.println(BRIGHT_CYAN + "╠" + "═".repeat(menuWidth - 2) + "╣" + RESET);
 
-        // Print menu options numbered starting from 1
+        // Print menu options numbered starting from 1 with colors
         for (int i = 0; i < options.length; i++) {
-            System.out.printf("    %d. %s%n", i + 1, options[i]);
+            System.out.print(BRIGHT_CYAN + "║" + RESET);
+            System.out.print(BRIGHT_GREEN + "    " + (i + 1) + ". " + RESET);
+            System.out.print(WHITE + options[i] + RESET);
+            int spaces = menuWidth - options[i].length() - 8;
+            System.out.print(" ".repeat(spaces));
+            System.out.println(BRIGHT_CYAN + "║" + RESET);
         }
 
-        // Print bottom border again for separation
-        System.out.println("*".repeat(menuWidth));
+        // Print bottom border
+        System.out.println(BRIGHT_CYAN + "╚" + "═".repeat(menuWidth - 2) + "╝" + RESET);
+
+        // Print prompt with color
+        System.out.print(BRIGHT_MAGENTA + "➤ Enter your choice: " + RESET);
 
         // Prompt the user for input with validation
         return getValidMenuChoice(1, options.length);
@@ -75,15 +111,22 @@ public class Utility {
      * @param menuWidth the width of the menu border
      */
     public static void printInputPromptMenu(String title, int menuWidth) {
-        // Print top border
-        System.out.println("=".repeat(menuWidth));
+        System.out.println(); // Add spacing
+        
+        // Print top border with color
+        System.out.println(BRIGHT_BLUE + "╔" + "═".repeat(menuWidth - 2) + "╗" + RESET);
 
-        // Center and print the title
-        int padding = (menuWidth - title.length()) / 2;
-        System.out.printf("%" + padding + "s%s%n", "", title.toUpperCase());
+        // Center and print the title with color
+        int padding = (menuWidth - title.length() - 2) / 2;
+        System.out.print(BRIGHT_BLUE + "║" + RESET);
+        System.out.print(" ".repeat(padding));
+        System.out.print(BOLD + BRIGHT_WHITE + title.toUpperCase() + RESET);
+        System.out.print(" ".repeat(menuWidth - title.length() - padding - 2));
+        System.out.println(BRIGHT_BLUE + "║" + RESET);
 
         // Print bottom border
-        System.out.println("=".repeat(menuWidth));
+        System.out.println(BRIGHT_BLUE + "╚" + "═".repeat(menuWidth - 2) + "╝" + RESET);
+        System.out.println(); // Add spacing
     }
 
     // ==================== VALIDATION METHODS ====================
@@ -148,13 +191,14 @@ public class Utility {
         String email;
         
         while (true) {
-            System.out.print(prompt);
+            System.out.print(BRIGHT_CYAN + prompt + RESET);
             email = scanner.nextLine().trim();
             
             if (isValidEmail(email)) {
+                System.out.println(BRIGHT_GREEN + "✓ Valid email accepted." + RESET);
                 return email;
             } else {
-                System.out.println("Invalid email format. Please enter a valid email (e.g., user@example.com)");
+                System.out.println(BRIGHT_RED + "✗ Invalid email format. Please enter a valid email (e.g., user@example.com)" + RESET);
             }
         }
     }
@@ -183,13 +227,14 @@ public class Utility {
         String phone;
         
         while (true) {
-            System.out.print(prompt);
+            System.out.print(BRIGHT_CYAN + prompt + RESET);
             phone = scanner.nextLine().trim();
             
             if (isValidPhone(phone)) {
+                System.out.println(BRIGHT_GREEN + "✓ Valid phone number accepted." + RESET);
                 return phone;
             } else {
-                System.out.println("Invalid phone format. Please enter a valid phone number (7-20 digits)");
+                System.out.println(BRIGHT_RED + "✗ Invalid phone format. Please enter a valid phone number (7-20 digits)" + RESET);
             }
         }
     }
@@ -218,13 +263,14 @@ public class Utility {
         String name;
         
         while (true) {
-            System.out.print(prompt);
+            System.out.print(BRIGHT_CYAN + prompt + RESET);
             name = scanner.nextLine().trim();
             
             if (isValidName(name)) {
+                System.out.println(BRIGHT_GREEN + "✓ Valid name accepted." + RESET);
                 return name;
             } else {
-                System.out.println("Invalid name. Please use only letters, spaces, hyphens, and apostrophes (2-50 characters)");
+                System.out.println(BRIGHT_RED + "✗ Invalid name. Please use only letters, spaces, hyphens, and apostrophes (2-50 characters)" + RESET);
             }
         }
     }
@@ -263,13 +309,14 @@ public class Utility {
         String date;
         
         while (true) {
-            System.out.print(prompt);
+            System.out.print(BRIGHT_CYAN + prompt + RESET);
             date = scanner.nextLine().trim();
             
             if (isValidDate(date)) {
+                System.out.println(BRIGHT_GREEN + "✓ Valid date accepted." + RESET);
                 return date;
             } else {
-                System.out.println("Invalid date. Please use format YYYY-MM-DD (e.g., 2000-05-15) and ensure date is not in the future");
+                System.out.println(BRIGHT_RED + "✗ Invalid date. Please use format YYYY-MM-DD (e.g., 2000-05-15) and ensure date is not in the future" + RESET);
             }
         }
     }
@@ -298,13 +345,14 @@ public class Utility {
         String code;
         
         while (true) {
-            System.out.print(prompt);
+            System.out.print(BRIGHT_CYAN + prompt + RESET);
             code = scanner.nextLine().trim().toUpperCase();
             
             if (isValidCode(code)) {
+                System.out.println(BRIGHT_GREEN + "✓ Valid code accepted." + RESET);
                 return code;
             } else {
-                System.out.println("Invalid code. Please use 2-10 uppercase letters and numbers only");
+                System.out.println(BRIGHT_RED + "✗ Invalid code. Please use 2-10 uppercase letters and numbers only" + RESET);
             }
         }
     }
@@ -322,23 +370,24 @@ public class Utility {
         int value;
         
         while (true) {
-            System.out.print(prompt);
+            System.out.print(BRIGHT_CYAN + prompt + RESET);
             try {
                 if (scanner.hasNextInt()) {
                     value = scanner.nextInt();
                     scanner.nextLine(); // Consume newline
                     
                     if (value >= min && value <= max) {
+                        System.out.println(BRIGHT_GREEN + "✓ Valid number accepted." + RESET);
                         return value;
                     } else {
-                        System.out.println("Value must be between " + min + " and " + max);
+                        System.out.println(BRIGHT_RED + "✗ Value must be between " + min + " and " + max + RESET);
                     }
                 } else {
-                    System.out.println("Invalid input. Please enter a number.");
+                    System.out.println(BRIGHT_RED + "✗ Invalid input. Please enter a number." + RESET);
                     scanner.nextLine(); // Clear invalid input
                 }
             } catch (Exception e) {
-                System.out.println("Invalid input. Please enter a valid number.");
+                System.out.println(BRIGHT_RED + "✗ Invalid input. Please enter a valid number." + RESET);
                 scanner.nextLine();
             }
         }
@@ -355,13 +404,14 @@ public class Utility {
         String input;
         
         while (true) {
-            System.out.print(prompt);
+            System.out.print(BRIGHT_CYAN + prompt + RESET);
             input = scanner.nextLine().trim();
             
             if (!input.isEmpty()) {
+                System.out.println(BRIGHT_GREEN + "✓ Input accepted." + RESET);
                 return input;
             } else {
-                System.out.println("Input cannot be empty. Please try again.");
+                System.out.println(BRIGHT_RED + "✗ Input cannot be empty. Please try again." + RESET);
             }
         }
     }
@@ -395,15 +445,17 @@ public class Utility {
         String response;
         
         while (true) {
-            System.out.print(prompt + " (Y/N): ");
+            System.out.print(BRIGHT_CYAN + prompt + " (Y/N): " + RESET);
             response = scanner.nextLine().trim().toUpperCase();
             
             if (response.equals("Y") || response.equals("YES")) {
+                System.out.println(BRIGHT_GREEN + "✓ Response recorded." + RESET);
                 return true;
             } else if (response.equals("N") || response.equals("NO")) {
+                System.out.println(BRIGHT_GREEN + "✓ Response recorded." + RESET);
                 return false;
             } else {
-                System.out.println("Invalid response. Please enter Y or N.");
+                System.out.println(BRIGHT_RED + "✗ Invalid response. Please enter Y or N." + RESET);
             }
         }
     }
