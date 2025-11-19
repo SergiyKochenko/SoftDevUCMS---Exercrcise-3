@@ -236,7 +236,7 @@ public class UCMS {
      * Allows lecturers to view modules, manage students, and view assignments.
      */
     public static void showLecturerOptions() {
-        String[] menuOptions = {"View Assigned Modules", "View Students", "Manage Assessments", "Previous"};
+        String[] menuOptions = {"View All Modules", "View Students", "Manage Assessments", "Previous"};
         
         boolean running = true;
         while (running) {
@@ -244,13 +244,7 @@ public class UCMS {
             
             switch (choice) {
                 case 1:
-                    System.out.println("\n--- Assigned Modules ---");
-                    System.out.println("Displaying modules assigned to you...");
-                    // Note: This requires lecturer authentication and module assignment system
-                    System.out.println("Feature requires lecturer login system to be implemented.");
-                    System.out.println("Similar to Student authentication, Lecturer ID would be needed.");
-                    System.out.println("\nPress Enter to continue...");
-                    Utility.waitForEnter();
+                    viewAllModules();
                     break;
                 case 2:
                     System.out.println("\n--- All Students in System ---");
@@ -281,6 +275,62 @@ public class UCMS {
                     System.out.println("Invalid selection. Try again.");
             }
         }
+    }
+
+    /**
+     * Displays all modules in the system grouped by course.
+     */
+    private static void viewAllModules() {
+        System.out.println();
+        System.out.println(BRIGHT_CYAN + "╔══════════════════════════════════════════════════════════╗" + RESET);
+        System.out.println(BRIGHT_CYAN + "║              ALL MODULES IN SYSTEM                       ║" + RESET);
+        System.out.println(BRIGHT_CYAN + "╠══════════════════════════════════════════════════════════╣" + RESET);
+        
+        if (CourseManagementModule.courseList.isEmpty()) {
+            System.out.println(BRIGHT_CYAN + "║" + RESET);
+            System.out.println(BRIGHT_CYAN + "║" + RESET + "  " + YELLOW + "No courses found in the system." + RESET);
+            System.out.println(BRIGHT_CYAN + "║" + RESET);
+        } else {
+            int totalModules = 0;
+            boolean hasAnyModules = false;
+            
+            for (var course : CourseManagementModule.courseList) {
+                if (course.getModules() != null && !course.getModules().isEmpty()) {
+                    hasAnyModules = true;
+                    System.out.println(BRIGHT_CYAN + "║" + RESET);
+                    String courseHeader = "  Course: " + course.getCourseName() + " (" + course.getCourseCode() + ")";
+                    System.out.println(BRIGHT_CYAN + "║" + RESET + " " + BRIGHT_YELLOW + courseHeader + RESET);
+                    System.out.println(BRIGHT_CYAN + "║" + RESET + " " + BRIGHT_YELLOW + "═".repeat(courseHeader.length()) + RESET);
+                    
+                    for (var module : course.getModules()) {
+                        totalModules++;
+                        System.out.println(BRIGHT_CYAN + "║" + RESET);
+                        System.out.println(BRIGHT_CYAN + "║" + RESET + "   " + BRIGHT_GREEN + "▸ " + RESET + BOLD + module.getModuleCode() + RESET + " - " + module.getModuleName());
+                        System.out.println(BRIGHT_CYAN + "║" + RESET + "     Level: " + module.getLevel() + " | Semester: " + module.getSemester() + " | Credits: " + module.getCredits());
+                        
+                        if (module.getModuleLecturer() != null) {
+                            System.out.println(BRIGHT_CYAN + "║" + RESET + "     Lecturer: " + module.getModuleLecturer().getFirstname() + " " + module.getModuleLecturer().getLastname());
+                        } else {
+                            System.out.println(BRIGHT_CYAN + "║" + RESET + "     Lecturer: " + DIM + "Not assigned" + RESET);
+                        }
+                    }
+                }
+            }
+            
+            if (!hasAnyModules) {
+                System.out.println(BRIGHT_CYAN + "║" + RESET);
+                System.out.println(BRIGHT_CYAN + "║" + RESET + "  " + YELLOW + "Courses exist but no modules have been added yet." + RESET);
+                System.out.println(BRIGHT_CYAN + "║" + RESET);
+            } else {
+                System.out.println(BRIGHT_CYAN + "║" + RESET);
+                System.out.println(BRIGHT_CYAN + "║" + RESET + " " + BRIGHT_GREEN + "Total Modules: " + totalModules + RESET);
+            }
+        }
+        
+        System.out.println(BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "╚══════════════════════════════════════════════════════════╝" + RESET);
+        System.out.println("\nPress Enter to continue...");
+        Utility.waitForEnter();
     }
 
     /**
