@@ -44,16 +44,16 @@ public class UCMS {
      */
     private static void printBanner() {
         System.out.println();
-        System.out.println(BRIGHT_CYAN + "╔═══════════════════════════════════════════════════════════════════════╗" + RESET);
-        System.out.println(BRIGHT_CYAN + "║" + BOLD + BRIGHT_GREEN + "   ██╗   ██╗ ██████╗███╗   ███╗███████╗                               " + BRIGHT_CYAN + "║" + RESET);
-        System.out.println(BRIGHT_CYAN + "║" + BOLD + BRIGHT_GREEN + "   ██║   ██║██╔════╝████╗ ████║██╔════╝                               " + BRIGHT_CYAN + "║" + RESET);
-        System.out.println(BRIGHT_CYAN + "║" + BOLD + YELLOW + "   ██║   ██║██║     ██╔████╔██║███████╗                               " + BRIGHT_CYAN + "║" + RESET);
-        System.out.println(BRIGHT_CYAN + "║" + BOLD + YELLOW + "   ██║   ██║██║     ██║╚██╔╝██║╚════██║                               " + BRIGHT_CYAN + "║" + RESET);
-        System.out.println(BRIGHT_CYAN + "║" + BOLD + ORANGE + "   ╚██████╔╝╚██████╗██║ ╚═╝ ██║███████║                               " + BRIGHT_CYAN + "║" + RESET);
-        System.out.println(BRIGHT_CYAN + "║" + BOLD + ORANGE + "    ╚═════╝  ╚═════╝╚═╝     ╚═╝╚══════╝                               " + BRIGHT_CYAN + "║" + RESET);
-        System.out.println(BRIGHT_CYAN + "║" + CYAN + "                                                                       " + BRIGHT_CYAN + "║" + RESET);
-        System.out.println(BRIGHT_CYAN + "║" + WHITE + "          " + BOLD + ">> UNIVERSITY COURSE MANAGEMENT SYSTEM <<" + RESET + WHITE + "              " + BRIGHT_CYAN + "║" + RESET);
-        System.out.println(BRIGHT_CYAN + "╚═══════════════════════════════════════════════════════════════════════╝" + RESET);
+        System.out.println(BRIGHT_CYAN + "╔═════════════════════════════════════════════════════════════╗" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + BRIGHT_GREEN + "             ██╗   ██╗ ██████╗███╗   ███╗███████╗            " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + BRIGHT_GREEN + "             ██║   ██║██╔════╝████╗ ████║██╔════╝            " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + YELLOW + "             ██║   ██║██║     ██╔████╔██║███████╗            " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + YELLOW + "             ██║   ██║██║     ██║╚██╔╝██║╚════██║            " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + ORANGE + "             ╚██████╔╝╚██████╗██║ ╚═╝ ██║███████║            " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + BOLD + ORANGE + "              ╚═════╝  ╚═════╝╚═╝     ╚═╝╚══════╝            " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + CYAN + "                                                             " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "║" + WHITE + "          " + BOLD + ">> UNIVERSITY COURSE MANAGEMENT SYSTEM <<" + RESET + WHITE + "          " + BRIGHT_CYAN + "║" + RESET);
+        System.out.println(BRIGHT_CYAN + "╚═════════════════════════════════════════════════════════════╝" + RESET);
         System.out.println();
     }
 
