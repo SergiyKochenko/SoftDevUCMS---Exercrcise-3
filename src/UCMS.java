@@ -122,31 +122,39 @@ public class UCMS {
      * lecturers, or generating reports.
      */
     public static void showAdminOptions() {
-        String[] menuOptions = {"Manage Courses", "Manage Students", "Manage Lecturers", "Reports", "Exit"};
-
         // Perform simulated login (replace with actual authentication if implemented)
         boolean loggedIn = false;
         while (!loggedIn) {
             loggedIn = login();
         }
 
-        int choice = Utility.printMenu("UCMS Admin Main Menu", menuOptions);
+        // Keep admin logged in until they choose to logout
+        boolean stayLoggedIn = true;
+        while (stayLoggedIn) {
+            String[] menuOptions = {"Manage Courses", "Manage Students", "Manage Lecturers", "Reports", "Logout"};
+            int choice = Utility.printMenu("UCMS Admin Main Menu", menuOptions);
 
-        switch (choice) {
-            case 1:
-                CourseManagementModule.courseManagement(admin);
-                break;
-            case 2:
-                StudentManagementModule.manageStudents(admin);
-                break;
-            case 3:
-                LecturerManagementModule.manageLecturers(admin);
-                break;
-            case 4:
-                showReportOptions();
-                break;
-            case 5:
-                System.exit(0);
+            switch (choice) {
+                case 1:
+                    CourseManagementModule.courseManagement(admin);
+                    break;
+                case 2:
+                    StudentManagementModule.manageStudents(admin);
+                    break;
+                case 3:
+                    LecturerManagementModule.manageLecturers(admin);
+                    break;
+                case 4:
+                    showReportOptions();
+                    break;
+                case 5:
+                    System.out.println(YELLOW + "\n✓ Logged out successfully. Returning to role selection..." + RESET);
+                    admin = null; // Clear admin session
+                    stayLoggedIn = false;
+                    break;
+                default:
+                    System.out.println("Invalid selection. Try again.");
+            }
         }
     }
 
@@ -338,7 +346,7 @@ public class UCMS {
      * Currently uses static counts for demonstration purposes.
      */
     public static void showReportOptions() {
-        String[] menuOptions = {"Generate Report", "Exit"};
+        String[] menuOptions = {"Generate Report", "Back"};
         int choice = Utility.printMenu("Reports Menu", menuOptions);
 
         switch (choice) {
@@ -351,13 +359,11 @@ public class UCMS {
 
                 System.out.println("\nPress Enter to continue...");
                 Utility.waitForEnter();
-
-                // Return to Admin menu after generating report
-                showAdminOptions();
                 break;
 
             case 2:
-                System.exit(0);
+                // Return to Admin menu
+                break;
         }
     }
 
