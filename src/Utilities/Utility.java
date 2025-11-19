@@ -88,7 +88,8 @@ public class Utility {
             System.out.print(BRIGHT_CYAN + "║" + RESET);
             System.out.print(BRIGHT_GREEN + "    " + (i + 1) + ". " + RESET);
             System.out.print(WHITE + options[i] + RESET);
-            int spaces = menuWidth - options[i].length() - 8;
+            // Calculate spaces: menuWidth - 2 (borders) - 7 (prefix "    X. ") - option length
+            int spaces = menuWidth - 2 - 7 - options[i].length();
             System.out.print(" ".repeat(spaces));
             System.out.println(BRIGHT_CYAN + "║" + RESET);
         }
