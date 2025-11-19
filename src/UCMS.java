@@ -1,6 +1,9 @@
-import CourseManagement.CourseManagementModule;
+import CourseManagement.*;
 import UserManagement.*;
 import Utilities.Utility;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 /**
  * UCMS (University Course Management System)
@@ -268,13 +271,7 @@ public class UCMS {
                     Utility.waitForEnter();
                     break;
                 case 3:
-                    System.out.println("\n--- Manage Assessments ---");
-                    System.out.println("Assessment management system...");
-                    // Note: This requires assessment infrastructure to be implemented
-                    System.out.println("Feature requires Assessment class and management system.");
-                    System.out.println("Would allow creating, viewing, and grading assessments.");
-                    System.out.println("\nPress Enter to continue...");
-                    Utility.waitForEnter();
+                    manageAssessments();
                     break;
                 case 4:
                     running = false;
@@ -345,6 +342,290 @@ public class UCMS {
                 String.valueOf(numLecturers),               // Total number of lecturers
                 admin.getFirstname() + " " + admin.getLastname()  // Admin full name
         };
+    }
+
+    /**
+     * Manages assessments - allows creating, viewing, and grading assessments.
+     * This method provides a submenu for assessment operations.
+     */
+    private static void manageAssessments() {
+        String[] menuOptions = {"Create New Assessment", "View All Assessments", 
+                               "Grade Assessment", "View Assessment Statistics", "Previous"};
+        
+        boolean running = true;
+        while (running) {
+            int choice = Utility.printMenu("Assessment Management", menuOptions);
+            
+            switch (choice) {
+                case 1:
+                    createAssessment();
+                    break;
+                case 2:
+                    viewAllAssessments();
+                    break;
+                case 3:
+                    gradeAssessment();
+                    break;
+                case 4:
+                    viewAssessmentStatistics();
+                    break;
+                case 5:
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Invalid selection. Try again.");
+            }
+        }
+    }
+
+    /**
+     * Creates a new assessment in the system.
+     */
+    private static void createAssessment() {
+        System.out.println("\n--- Create New Assessment ---");
+        
+        // Check if there are modules available
+        if (CourseManagementModule.courseList.isEmpty()) {
+            System.out.println("No courses available in the system. Please create courses first.");
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        // Get assessment details
+        String assessmentId = Utility.getNonEmptyString("Enter Assessment ID (e.g., A001): ");
+        
+        // Check if ID already exists
+        if (AssessmentManagement.findAssessmentById(assessmentId) != null) {
+            System.out.println(RED + "Assessment with ID " + assessmentId + " already exists!" + RESET);
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        String title = Utility.getNonEmptyString("Enter Assessment Title: ");
+        
+        String[] typeOptions = {"Exam", "Assignment", "Quiz", "Project", "Lab"};
+        int typeChoice = Utility.printMenu("Select Assessment Type", typeOptions);
+        String type = typeOptions[typeChoice - 1];
+
+        // Show available modules
+        System.out.println("\n--- Available Modules ---");
+        int moduleIndex = 1;
+        for (var course : CourseManagementModule.courseList) {
+            if (course.getModules() != null && !course.getModules().isEmpty()) {
+                System.out.println("\nCourse: " + course.getCourseName() + " (" + course.getCourseCode() + ")");
+                for (var module : course.getModules()) {
+                    System.out.println("  " + moduleIndex + ". " + module.getModuleCode() + " - " + module.getModuleName());
+                    moduleIndex++;
+                }
+            }
+        }
+
+        if (moduleIndex == 1) {
+            System.out.println("No modules available. Please create modules first.");
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        String moduleCode = Utility.getNonEmptyString("Enter Module Code: ");
+        CourseManagement.Module selectedModule = null;
+        
+        // Find the module
+        for (var course : CourseManagementModule.courseList) {
+            if (course.getModules() != null) {
+                for (var module : course.getModules()) {
+                    if (module.getModuleCode().equalsIgnoreCase(moduleCode)) {
+                        selectedModule = module;
+                        break;
+                    }
+                }
+            }
+            if (selectedModule != null) break;
+        }
+
+        if (selectedModule == null) {
+            System.out.println(RED + "Module not found!" + RESET);
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        String dateStr = Utility.getNonEmptyString("Enter Date (YYYY-MM-DD): ");
+        LocalDate date;
+        try {
+            date = LocalDate.parse(dateStr, DateTimeFormatter.ISO_LOCAL_DATE);
+        } catch (DateTimeParseException e) {
+            System.out.println(RED + "Invalid date format! Using today's date." + RESET);
+            date = LocalDate.now();
+        }
+
+        double totalMarks = Utility.getValidDouble("Enter Total Marks: ", 1, 1000);
+
+        // Create assessment
+        Assessment assessment = new Assessment(assessmentId, title, type, selectedModule, date, totalMarks);
+        AssessmentManagement.addAssessment(assessment);
+
+        System.out.println(GREEN + "✓ Assessment created successfully!" + RESET);
+        System.out.println("ID: " + assessmentId);
+        System.out.println("Title: " + title);
+        System.out.println("Type: " + type);
+        System.out.println("Module: " + selectedModule.getModuleCode());
+        System.out.println("Date: " + date);
+        System.out.println("Total Marks: " + totalMarks);
+
+        System.out.println("\nPress Enter to continue...");
+        Utility.waitForEnter();
+    }
+
+    /**
+     * Views all assessments in the system.
+     */
+    private static void viewAllAssessments() {
+        System.out.println("\n--- All Assessments ---");
+        
+        if (AssessmentManagement.assessmentsContainer.isEmpty()) {
+            System.out.println("No assessments found in the system.");
+        } else {
+            System.out.println("Total Assessments: " + AssessmentManagement.assessmentsContainer.size());
+            System.out.println();
+            
+            for (Assessment assessment : AssessmentManagement.assessmentsContainer) {
+                System.out.println("Assessment ID: " + assessment.getAssessmentId());
+                System.out.println("Title: " + assessment.getTitle());
+                System.out.println("Type: " + assessment.getType());
+                System.out.println("Module: " + assessment.getModule().getModuleCode() + " - " + 
+                                 assessment.getModule().getModuleName());
+                System.out.println("Date: " + assessment.getDate());
+                System.out.println("Total Marks: " + assessment.getTotalMarks());
+                System.out.println("Students Graded: " + assessment.getStudentGrades().size());
+                System.out.println("---");
+            }
+        }
+
+        System.out.println("\nPress Enter to continue...");
+        Utility.waitForEnter();
+    }
+
+    /**
+     * Grades a student's assessment.
+     */
+    private static void gradeAssessment() {
+        System.out.println("\n--- Grade Assessment ---");
+        
+        if (AssessmentManagement.assessmentsContainer.isEmpty()) {
+            System.out.println("No assessments available to grade.");
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        if (StudentManagementModule.studentsContainer.isEmpty()) {
+            System.out.println("No students in the system.");
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        String assessmentId = Utility.getNonEmptyString("Enter Assessment ID: ");
+        Assessment assessment = AssessmentManagement.findAssessmentById(assessmentId);
+
+        if (assessment == null) {
+            System.out.println(RED + "Assessment not found!" + RESET);
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        System.out.println("\nAssessment: " + assessment.getTitle());
+        System.out.println("Module: " + assessment.getModule().getModuleCode());
+        System.out.println("Total Marks: " + assessment.getTotalMarks());
+
+        String studentId = Utility.getNonEmptyString("\nEnter Student ID: ");
+        
+        // Verify student exists
+        Student student = null;
+        for (Student s : StudentManagementModule.studentsContainer) {
+            if (s.getStudentId().equalsIgnoreCase(studentId)) {
+                student = s;
+                break;
+            }
+        }
+
+        if (student == null) {
+            System.out.println(RED + "Student not found!" + RESET);
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        System.out.println("Student: " + student.getFirstname() + " " + student.getLastname());
+
+        double marks = Utility.getValidDouble("Enter Marks (0-" + assessment.getTotalMarks() + "): ", 
+                                             0, assessment.getTotalMarks());
+
+        assessment.gradeStudent(studentId, marks);
+
+        System.out.println(GREEN + "✓ Grade recorded successfully!" + RESET);
+        System.out.println("Student: " + student.getFirstname() + " " + student.getLastname());
+        System.out.println("Assessment: " + assessment.getTitle());
+        System.out.println("Marks: " + marks + "/" + assessment.getTotalMarks());
+        System.out.println("Percentage: " + String.format("%.2f%%", (marks / assessment.getTotalMarks()) * 100));
+
+        System.out.println("\nPress Enter to continue...");
+        Utility.waitForEnter();
+    }
+
+    /**
+     * Views statistics for an assessment.
+     */
+    private static void viewAssessmentStatistics() {
+        System.out.println("\n--- Assessment Statistics ---");
+        
+        if (AssessmentManagement.assessmentsContainer.isEmpty()) {
+            System.out.println("No assessments available.");
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        String assessmentId = Utility.getNonEmptyString("Enter Assessment ID: ");
+        Assessment assessment = AssessmentManagement.findAssessmentById(assessmentId);
+
+        if (assessment == null) {
+            System.out.println(RED + "Assessment not found!" + RESET);
+            System.out.println("\nPress Enter to continue...");
+            Utility.waitForEnter();
+            return;
+        }
+
+        System.out.println("\n╔══════════════════════════════════════════════════════════╗");
+        System.out.println("║           ASSESSMENT STATISTICS                          ║");
+        System.out.println("╠══════════════════════════════════════════════════════════╣");
+        System.out.println("║ Assessment: " + assessment.getTitle());
+        System.out.println("║ Module: " + assessment.getModule().getModuleCode() + " - " + 
+                         assessment.getModule().getModuleName());
+        System.out.println("║ Type: " + assessment.getType());
+        System.out.println("║ Date: " + assessment.getDate());
+        System.out.println("║ Total Marks: " + assessment.getTotalMarks());
+        System.out.println("╠══════════════════════════════════════════════════════════╣");
+        System.out.println("║ Students Graded: " + assessment.getStudentGrades().size());
+        
+        if (!assessment.getStudentGrades().isEmpty()) {
+            System.out.println("║ Average Score: " + String.format("%.2f", assessment.calculateAverage()) + 
+                             "/" + assessment.getTotalMarks());
+            System.out.println("║ Average Percentage: " + 
+                             String.format("%.2f%%", (assessment.calculateAverage() / assessment.getTotalMarks()) * 100));
+            System.out.println("║ Pass Rate (≥50%): " + String.format("%.2f%%", assessment.calculatePassRate()));
+        } else {
+            System.out.println("║ No grades recorded yet.");
+        }
+        
+        System.out.println("╚══════════════════════════════════════════════════════════╝");
+
+        System.out.println("\nPress Enter to continue...");
+        Utility.waitForEnter();
     }
 
 }

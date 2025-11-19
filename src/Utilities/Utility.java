@@ -395,6 +395,42 @@ public class Utility {
     }
 
     /**
+     * Gets a valid double from user input.
+     *
+     * @param prompt the prompt message to display
+     * @param min minimum allowed value
+     * @param max maximum allowed value
+     * @return validated double
+     */
+    public static double getValidDouble(String prompt, double min, double max) {
+        Scanner scanner = new Scanner(System.in);
+        double value;
+        
+        while (true) {
+            System.out.print(BRIGHT_CYAN + prompt + RESET);
+            try {
+                if (scanner.hasNextDouble()) {
+                    value = scanner.nextDouble();
+                    scanner.nextLine(); // Consume newline
+                    
+                    if (value >= min && value <= max) {
+                        System.out.println(BRIGHT_GREEN + "✓ Valid number accepted." + RESET);
+                        return value;
+                    } else {
+                        System.out.println(BRIGHT_RED + "✗ Value must be between " + min + " and " + max + RESET);
+                    }
+                } else {
+                    System.out.println(BRIGHT_RED + "✗ Invalid input. Please enter a number." + RESET);
+                    scanner.nextLine(); // Clear invalid input
+                }
+            } catch (Exception e) {
+                System.out.println(BRIGHT_RED + "✗ Invalid input. Please enter a valid number." + RESET);
+                scanner.nextLine();
+            }
+        }
+    }
+
+    /**
      * Gets a non-empty string from user input.
      *
      * @param prompt the prompt message to display
