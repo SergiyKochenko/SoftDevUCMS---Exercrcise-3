@@ -742,23 +742,46 @@ public class UCMS {
         System.out.println("\n╔══════════════════════════════════════════════════════════╗");
         System.out.println("║           ASSESSMENT STATISTICS                          ║");
         System.out.println("╠══════════════════════════════════════════════════════════╣");
-        System.out.println("║ Assessment: " + assessment.getTitle());
-        System.out.println("║ Module: " + assessment.getModule().getModuleCode() + " - " + 
-                         assessment.getModule().getModuleName());
-        System.out.println("║ Type: " + assessment.getType());
-        System.out.println("║ Date: " + assessment.getDate());
-        System.out.println("║ Total Marks: " + assessment.getTotalMarks());
+        
+        int width = 60;
+        
+        // Assessment details
+        String assessmentLine = " Assessment: " + assessment.getTitle();
+        System.out.println("║" + assessmentLine + " ".repeat(width - 2 - assessmentLine.length()) + "║");
+        
+        String moduleLine = " Module: " + assessment.getModule().getModuleCode() + " - " + 
+                           assessment.getModule().getModuleName();
+        System.out.println("║" + moduleLine + " ".repeat(width - 2 - moduleLine.length()) + "║");
+        
+        String typeLine = " Type: " + assessment.getType();
+        System.out.println("║" + typeLine + " ".repeat(width - 2 - typeLine.length()) + "║");
+        
+        String dateLine = " Date: " + assessment.getDate();
+        System.out.println("║" + dateLine + " ".repeat(width - 2 - dateLine.length()) + "║");
+        
+        String marksLine = " Total Marks: " + assessment.getTotalMarks();
+        System.out.println("║" + marksLine + " ".repeat(width - 2 - marksLine.length()) + "║");
+        
         System.out.println("╠══════════════════════════════════════════════════════════╣");
-        System.out.println("║ Students Graded: " + assessment.getStudentGrades().size());
+        
+        // Statistics
+        String gradedLine = " Students Graded: " + assessment.getStudentGrades().size();
+        System.out.println("║" + gradedLine + " ".repeat(width - 2 - gradedLine.length()) + "║");
         
         if (!assessment.getStudentGrades().isEmpty()) {
-            System.out.println("║ Average Score: " + String.format("%.2f", assessment.calculateAverage()) + 
-                             "/" + assessment.getTotalMarks());
-            System.out.println("║ Average Percentage: " + 
-                             String.format("%.2f%%", (assessment.calculateAverage() / assessment.getTotalMarks()) * 100));
-            System.out.println("║ Pass Rate (≥50%): " + String.format("%.2f%%", assessment.calculatePassRate()));
+            String avgScoreLine = " Average Score: " + String.format("%.2f", assessment.calculateAverage()) + 
+                                "/" + assessment.getTotalMarks();
+            System.out.println("║" + avgScoreLine + " ".repeat(width - 2 - avgScoreLine.length()) + "║");
+            
+            String avgPctLine = " Average Percentage: " + 
+                              String.format("%.2f%%", (assessment.calculateAverage() / assessment.getTotalMarks()) * 100);
+            System.out.println("║" + avgPctLine + " ".repeat(width - 2 - avgPctLine.length()) + "║");
+            
+            String passRateLine = " Pass Rate (≥50%): " + String.format("%.2f%%", assessment.calculatePassRate());
+            System.out.println("║" + passRateLine + " ".repeat(width - 2 - passRateLine.length()) + "║");
         } else {
-            System.out.println("║ No grades recorded yet.");
+            String noGradesLine = " No grades recorded yet.";
+            System.out.println("║" + noGradesLine + " ".repeat(width - 2 - noGradesLine.length()) + "║");
         }
         
         System.out.println("╚══════════════════════════════════════════════════════════╝");
