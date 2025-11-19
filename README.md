@@ -19,6 +19,7 @@
   - [System Report Generation](#system-report-generation-)
   - [Student & Lecturer User Interfaces](#student--lecturer-user-interfaces-)
   - [Colorful ASCII Art Banner](#colorful-ascii-art-banner-)
+  - [Colorful UI with ANSI Enhancement](#colorful-ui-with-ansi-enhancement-)
 - [System Features](#system-features)
   - [Admin Features](#admin-features)
   - [Student Features](#student-features)
@@ -875,6 +876,261 @@ private static void printBanner() {
 - Add seasonal themes (holiday colors)
 - Include system statistics in banner (uptime, user count)
 - Add loading progress bar below banner
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
+## Colorful UI with ANSI Enhancement ✨
+
+The UCMS application features a vibrant, professional, and user-friendly interface enhanced with ANSI color codes and Unicode box-drawing characters. This creates a modern terminal UI that improves readability and user experience.
+
+### 1. ANSI Color System
+
+**Location:** `src/Utilities/Utility.java` (Lines 8-27)
+
+The system implements 20 ANSI color constants for comprehensive colorization:
+
+```java
+// Basic Colors
+public static final String RESET = "\u001B[0m";
+public static final String BLACK = "\u001B[30m";
+public static final String RED = "\u001B[31m";
+public static final String GREEN = "\u001B[32m";
+public static final String YELLOW = "\u001B[33m";
+public static final String BLUE = "\u001B[34m";
+public static final String MAGENTA = "\u001B[35m";
+public static final String CYAN = "\u001B[36m";
+public static final String WHITE = "\u001B[37m";
+
+// Bright Variants
+public static final String BRIGHT_BLACK = "\u001B[90m";
+public static final String BRIGHT_RED = "\u001B[91m";
+public static final String BRIGHT_GREEN = "\u001B[92m";
+public static final String BRIGHT_YELLOW = "\u001B[93m";
+public static final String BRIGHT_BLUE = "\u001B[94m";
+public static final String BRIGHT_MAGENTA = "\u001B[95m";
+public static final String BRIGHT_CYAN = "\u001B[96m";
+public static final String BRIGHT_WHITE = "\u001B[97m";
+
+// Styles
+public static final String BOLD = "\u001B[1m";
+public static final String UNDERLINE = "\u001B[4m";
+public static final String ORANGE = "\u001B[38;5;208m";
+```
+
+### 2. Colorful Menu Display
+
+**Before Enhancement:**
+```
+============================================================
+                       PICK YOUR ROLE
+============================================================
+    1. Admin
+    2. Lecturer
+    3. Student
+    4. Exit
+************************************************************
+```
+
+**After Enhancement:**
+```
+╔══════════════════════════════════════════════════════════╗
+║               PICK YOUR ROLE (centered, bold, yellow)    ║
+╠══════════════════════════════════════════════════════════╣
+║    1. Admin (green number, white text)                   ║
+║    2. Lecturer                                           ║
+║    3. Student                                            ║
+║    4. Exit                                               ║
+╚══════════════════════════════════════════════════════════╝
+➤ Enter your choice: (magenta prompt)
+```
+
+**Color Scheme:**
+- **BRIGHT_CYAN:** Box-drawing borders (╔═╗║╚╝╠╣)
+- **BRIGHT_YELLOW + BOLD:** Menu titles (centered)
+- **BRIGHT_GREEN:** Menu item numbers
+- **WHITE:** Menu option text
+- **BRIGHT_MAGENTA:** Input prompt with arrow symbol (➤)
+
+### 3. Input Prompt Menu Enhancement
+
+The `printInputPromptMenu()` method creates beautiful section headers:
+
+**Color Scheme:**
+- **BRIGHT_BLUE:** Box-drawing borders (╔═╗║╚╝)
+- **BRIGHT_WHITE + BOLD:** Section titles (centered)
+- Professional spacing and alignment
+
+### 4. Validation Prompt Colorization
+
+All validation methods now include colorful prompts and feedback:
+
+**Success Indicators (BRIGHT_GREEN + ✓):**
+- `✓ Valid email accepted.`
+- `✓ Valid phone number accepted.`
+- `✓ Valid name accepted.`
+- `✓ Valid date accepted.`
+- `✓ Valid code accepted.`
+- `✓ Valid number accepted.`
+- `✓ Input accepted.`
+- `✓ Response recorded.`
+
+**Error Indicators (BRIGHT_RED + ✗):**
+- `✗ Invalid email format. Please enter a valid email (e.g., user@example.com)`
+- `✗ Invalid phone format. Please enter a valid phone number (7-20 digits)`
+- `✗ Invalid name. Please use only letters, spaces, hyphens, and apostrophes (2-50 characters)`
+- `✗ Invalid date. Please use format YYYY-MM-DD (e.g., 2000-05-15) and ensure date is not in the future`
+- `✗ Invalid code. Please use 2-10 uppercase letters and numbers only`
+- `✗ Value must be between [min] and [max]`
+- `✗ Invalid input. Please enter a number.`
+- `✗ Input cannot be empty. Please try again.`
+- `✗ Invalid response. Please enter Y or N.`
+
+**Input Prompts (BRIGHT_CYAN):**
+- All user input prompts appear in bright cyan for clear visibility
+- Examples: `Enter student name:`, `Enter email address:`, etc.
+
+### 5. Enhanced Validation Methods
+
+**Methods with Colorful UI:**
+
+1. **`getValidEmail(String prompt)`**
+   - Cyan prompts, green success, red errors
+   - Validates email format with regex pattern
+
+2. **`getValidPhone(String prompt)`**
+   - Cyan prompts, green success, red errors
+   - Validates phone numbers (7-20 digits)
+
+3. **`getValidName(String prompt)`**
+   - Cyan prompts, green success, red errors
+   - Validates names (alphabetic, spaces, hyphens, apostrophes)
+
+4. **`getValidDate(String prompt)`**
+   - Cyan prompts, green success, red errors
+   - Validates YYYY-MM-DD format
+
+5. **`getValidCode(String prompt)`**
+   - Cyan prompts, green success, red errors
+   - Validates uppercase alphanumeric codes (2-10 chars)
+
+6. **`getValidInt(String prompt, int min, int max)`**
+   - Cyan prompts, green success, red errors
+   - Validates integer ranges with bounds checking
+
+7. **`getNonEmptyString(String prompt)`**
+   - Cyan prompts, green success, red errors
+   - Ensures non-empty input
+
+8. **`getYesNoResponse(String prompt)`**
+   - Cyan prompts, green success, red errors
+   - Validates Y/N responses
+
+### 6. Box-Drawing Characters
+
+The UI uses Unicode box-drawing characters for professional borders:
+
+| Character | Unicode | Usage |
+|-----------|---------|-------|
+| ╔ | U+2554 | Top-left corner |
+| ═ | U+2550 | Horizontal line |
+| ╗ | U+2557 | Top-right corner |
+| ║ | U+2551 | Vertical line |
+| ╚ | U+255A | Bottom-left corner |
+| ╝ | U+255D | Bottom-right corner |
+| ╠ | U+2560 | Left T-junction |
+| ╣ | U+2563 | Right T-junction |
+
+### 7. Terminal Compatibility
+
+**Supported Terminals:**
+- ✅ Windows Terminal (Recommended)
+- ✅ Windows PowerShell 7+
+- ✅ VS Code Integrated Terminal
+- ✅ Git Bash
+- ✅ Linux/Unix Terminals
+- ✅ macOS Terminal
+- ⚠️ Windows Command Prompt (Legacy) - Limited color support
+
+**Enabling ANSI Colors in Windows:**
+```powershell
+# Windows 10/11 - ANSI colors enabled by default in Windows Terminal
+# For legacy CMD, colors may not display correctly
+```
+
+### 8. Benefits of Colorful UI
+
+1. **Improved Readability:** Color-coded information helps users quickly identify:
+   - Success messages (green)
+   - Error messages (red)
+   - Input prompts (cyan)
+   - Important data (yellow/bold)
+
+2. **Professional Appearance:** Box-drawing characters create polished, modern borders
+
+3. **Better UX:** Visual feedback through colors and symbols (✓/✗) enhances user experience
+
+4. **Clear Visual Hierarchy:** Different colors establish information priority
+
+5. **Reduced Cognitive Load:** Colors help users process information faster
+
+6. **Accessibility:** Bright colors improve visibility in various lighting conditions
+
+### 9. Implementation Statistics
+
+- **Total Color Constants:** 20 (9 basic + 9 bright + 2 styles)
+- **Colorized Methods:** 10 methods in Utility.java
+- **Box-Drawing Characters:** 8 unique Unicode characters
+- **Lines Modified:** 87 insertions, 35 deletions
+- **Commit:** 6b43845
+- **Files Enhanced:** `src/Utilities/Utility.java`
+
+### 10. Code Example: Colorful Menu
+
+```java
+public static void printMenu(String title, String[] options) {
+    System.out.println();
+    
+    // Top border
+    System.out.println(BRIGHT_CYAN + "╔" + "═".repeat(58) + "╗" + RESET);
+    
+    // Title (centered)
+    int padding = (60 - title.length()) / 2;
+    System.out.print(BRIGHT_CYAN + "║" + RESET);
+    System.out.print(" ".repeat(padding));
+    System.out.print(BOLD + BRIGHT_YELLOW + title.toUpperCase() + RESET);
+    System.out.print(" ".repeat(60 - title.length() - padding));
+    System.out.println(BRIGHT_CYAN + "║" + RESET);
+    
+    // Middle border
+    System.out.println(BRIGHT_CYAN + "╠" + "═".repeat(58) + "╣" + RESET);
+    
+    // Menu options
+    for (int i = 0; i < options.length; i++) {
+        System.out.print(BRIGHT_CYAN + "║" + RESET);
+        System.out.print(BRIGHT_GREEN + "    " + (i + 1) + ". " + RESET);
+        System.out.print(WHITE + options[i] + RESET);
+        int spaces = 52 - options[i].length();
+        System.out.print(" ".repeat(spaces));
+        System.out.println(BRIGHT_CYAN + "║" + RESET);
+    }
+    
+    // Bottom border
+    System.out.println(BRIGHT_CYAN + "╚" + "═".repeat(58) + "╝" + RESET);
+    System.out.print(BRIGHT_MAGENTA + "➤ Enter your choice: " + RESET);
+}
+```
+
+### 11. Future Enhancements
+
+- Add theme support (Dark, Light, High Contrast)
+- Implement color customization via configuration file
+- Add gradient color effects
+- Support for RGB 24-bit colors (truecolor)
+- Add animated transitions between menus
+- Implement progress bars with colors
+- Add color-blind friendly palettes
 
 [↑ Back to Table of Contents](#table-of-contents)
 
