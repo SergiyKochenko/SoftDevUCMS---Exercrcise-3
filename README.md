@@ -29,6 +29,7 @@
 - [User Manual](#user-manual)
 - [Testing Scenarios](#testing-scenarios)
 - [Known Issues and Limitations](#known-issues-and-limitations)
+- [Bugs](#bugs)
 - [Code Statistics](#code-statistics)
 - [Development Timeline](#development-timeline)
 - [Best Practices Followed](#best-practices-followed)
@@ -1841,6 +1842,92 @@ UCMS LECTURER MAIN MENU
 4. Implement unit tests for all modules
 5. Create GUI interface using JavaFX or Swing
 6. Add data export functionality (CSV, PDF reports)
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
+## Bugs
+
+### Fixed Bugs
+
+#### Bug #1: Menu Frame Alignment Issue (Fixed ✅)
+- **Discovered:** November 19, 2025
+- **Severity:** Low (Visual)
+- **Description:** The right border `║` of the colorful menu display was misaligned, causing the frame to appear broken. Menu options had incorrect spacing calculations.
+
+**Before Fix:**
+```
+╔══════════════════════════════════════════════════════════╗
+║                      PICK YOUR ROLE                      ║
+╠══════════════════════════════════════════════════════════╣
+║    1. Admin                                               ║
+║    2. Lecturer                                            ║
+║    3. Student                                             ║
+║    4. Exit                                                ║
+╚══════════════════════════════════════════════════════════╝
+```
+
+**Root Cause:** Incorrect spacing calculation in `printMenu()` method:
+```java
+// Incorrect calculation
+int spaces = menuWidth - options[i].length() - 8;
+```
+
+**Fix Applied:**
+```java
+// Correct calculation accounting for borders and prefix
+int spaces = menuWidth - 2 - 7 - options[i].length();
+// menuWidth - 2 (left/right borders) - 7 ("    X. " prefix) - option length
+```
+
+**After Fix:**
+```
+╔══════════════════════════════════════════════════════════╗
+║                      PICK YOUR ROLE                      ║
+╠══════════════════════════════════════════════════════════╣
+║    1. Admin                                              ║
+║    2. Lecturer                                           ║
+║    3. Student                                            ║
+║    4. Exit                                               ║
+╚══════════════════════════════════════════════════════════╝
+```
+
+- **Fix Commit:** `49a5b8f`
+- **Fixed By:** Sergiy Kochenko
+- **Files Modified:** `src/Utilities/Utility.java`
+- **Status:** ✅ Resolved
+
+---
+
+### Known Bugs
+
+Currently, there are **no known active bugs** in the system. All discovered issues have been resolved.
+
+If you discover a bug, please report it with:
+1. **Description:** What went wrong?
+2. **Steps to Reproduce:** How to trigger the bug?
+3. **Expected Behavior:** What should happen?
+4. **Actual Behavior:** What actually happens?
+5. **Environment:** Java version, OS, terminal type
+6. **Screenshots:** If applicable
+
+---
+
+### Bug Reporting Guidelines
+
+**Bug Severity Levels:**
+- 🔴 **Critical:** System crash, data loss, security vulnerability
+- 🟠 **High:** Major feature broken, workaround available
+- 🟡 **Medium:** Minor feature broken, usability affected
+- 🟢 **Low:** Visual issues, typos, minor inconveniences
+
+**Bug Status:**
+- 🆕 **New:** Just reported, not yet reviewed
+- 🔍 **Confirmed:** Reproduced and verified
+- 🔧 **In Progress:** Actively being fixed
+- ✅ **Fixed:** Resolved and tested
+- ❌ **Wontfix:** Not a priority or by design
 
 [↑ Back to Table of Contents](#table-of-contents)
 
