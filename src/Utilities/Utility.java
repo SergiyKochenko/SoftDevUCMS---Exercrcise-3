@@ -460,4 +460,13 @@ public class Utility {
             }
         }
     }
+    
+    /**
+     * Waits for the user to press Enter to continue.
+     * Used for pausing output before returning to a menu.
+     */
+    public static void waitForEnter() {
+        Scanner scanner = new Scanner(System.in);
+        scanner.nextLine();
+    }
 }

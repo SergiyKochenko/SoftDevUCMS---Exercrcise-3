@@ -229,7 +229,7 @@ public class UCMS {
                 admin.generateReport(reportData);
 
                 System.out.println("\nPress Enter to continue...");
-                Utility.getNonEmptyString("");
+                Utility.waitForEnter();
 
                 // Return to Admin menu after generating report
                 showAdminOptions();
