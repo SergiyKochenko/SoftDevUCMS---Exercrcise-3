@@ -83,8 +83,8 @@ public class ModuleManagement {
         }
 
         // Wait for user to press Enter before returning to menu
-        System.out.println("Press any key to continue...");
-        Utility.getNonEmptyString("");
+        System.out.println("Press Enter to continue...");
+        Utility.waitForEnter();
 
         // Return to module management menu
         manageModules(admin, course);
