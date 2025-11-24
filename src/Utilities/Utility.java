@@ -50,7 +50,7 @@ public class Utility {
         "^[0-9+\\-().\\s]{7,20}$"
     );
     private static final Pattern NAME_PATTERN = Pattern.compile(
-        "^[A-Za-z\\s'-]{2,50}$"
+        "^[A-Za-z\\s'.-]{2,50}$"
     );
     private static final Pattern CODE_PATTERN = Pattern.compile(
         "^[A-Z0-9]{2,10}$"
@@ -178,6 +178,10 @@ public class Utility {
         if (email == null || email.trim().isEmpty()) {
             return false;
         }
+        // Reject emails with consecutive dots
+        if (email.contains("..")) {
+            return false;
+        }
         return EMAIL_PATTERN.matcher(email.trim()).matches();
     }
 
@@ -214,7 +218,13 @@ public class Utility {
         if (phone == null || phone.trim().isEmpty()) {
             return false;
         }
-        return PHONE_PATTERN.matcher(phone.trim()).matches();
+        // Check basic pattern first
+        if (!PHONE_PATTERN.matcher(phone.trim()).matches()) {
+            return false;
+        }
+        // Count digits to ensure minimum length
+        long digitCount = phone.chars().filter(Character::isDigit).count();
+        return digitCount >= 7 && digitCount <= 15;
     }
 
     /**
@@ -332,7 +342,11 @@ public class Utility {
         if (code == null || code.trim().isEmpty()) {
             return false;
         }
-        return CODE_PATTERN.matcher(code.trim().toUpperCase()).matches();
+        // Reject if contains lowercase letters
+        if (code.matches(".*[a-z].*")) {
+            return false;
+        }
+        return CODE_PATTERN.matcher(code.trim()).matches();
     }
 
     /**

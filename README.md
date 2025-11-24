@@ -37,6 +37,7 @@
 - [Development Timeline](#development-timeline)
 - [Best Practices Followed](#best-practices-followed)
 - [Project Completion Status](#project-completion-status)
+- [Unit Testing Implementation](#unit-testing-implementation)
 - [Conclusion](#conclusion)
 - [References](#references)
 - [Author Information](#author-information)
@@ -2817,6 +2818,216 @@ a406180 - Remove placeholder messages
 - [ ] Timetable scheduling system
 - [ ] Payment and fee management
 - [ ] Library integration
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+---
+
+## Unit Testing Implementation
+
+> **📋 Detailed Test Documentation:** For comprehensive unit testing results, detailed test cases, and validation fixes, see [TEST_RESULTS.md](TEST_RESULTS.md)
+
+### Overview
+
+The UCMS application features a comprehensive unit testing suite implemented with JUnit 5 (Jupiter), achieving **100% test pass rate** with 118 tests across 3 test classes.
+
+### Test Framework
+
+- **Framework:** JUnit 5 (Jupiter) version 5.10.1
+- **Execution:** Manual batch script (`run-tests.bat`)
+- **Distribution:** JUnit standalone jar (3.7 MB)
+- **Build System:** Manual javac compilation
+
+### Test Suite Summary
+
+| Test Class | Package | Tests | Pass Rate | Status |
+|-----------|---------|-------|-----------|---------|
+| **StudentTest** | UserManagement | 16 | 100% | ✅ All Passed |
+| **UtilityTest** | Utilities | 78 | 100% | ✅ All Passed |
+| **AssessmentTest** | CourseManagement | 24 | 100% | ✅ All Passed |
+| **TOTAL** | - | **118** | **100%** | 🎉 **Perfect** |
+
+**Execution Time:** 388ms
+
+### Key Testing Features
+
+#### 1. Student Entity Testing (16 tests)
+- Constructor validation with 8 parameters
+- Unique ID generation (STU prefix)
+- Getter/setter methods for all properties
+- Course enrollment functionality
+- GPA management and boundary testing
+- **Special character support:** Mary-Jane, O'Brien, St. James
+
+#### 2. Validation Testing (78 tests)
+- **Email validation:** Format checking, double-dot rejection
+- **Phone validation:** Digit count (7-15 required), format flexibility
+- **Name validation:** Special characters (hyphens, apostrophes, periods, spaces)
+- **Date validation:** YYYY-MM-DD format, future date rejection
+- **Code validation:** Uppercase enforcement, length limits
+- **Parameterized tests:** Data-driven testing with multiple inputs
+
+#### 3. Assessment Module Testing (24 tests)
+- Assessment creation and properties
+- Student grading (single, multiple, updates)
+- Average marks calculation
+- Pass rate computation (60% threshold)
+- Large dataset performance (100 students)
+- Boundary value testing
+
+### Bugs Discovered and Fixed
+
+The testing process uncovered **5 validation bugs** in the production code, all successfully fixed:
+
+#### Bug #1: Name Validation
+- **Problem:** Rejected names with hyphens, apostrophes, periods
+- **Impact:** Mary-Jane, O'Brien, St. James couldn't be registered
+- **Fix:** Regex pattern updated to `[A-Za-z\s'.-]{2,50}`
+- **Files:** `User.setFirstname()`, `User.setLastname()`, `Utility.NAME_PATTERN`
+
+#### Bug #2: Email Validation
+- **Problem:** Accepted emails with consecutive dots (user..name@domain.com)
+- **Impact:** Invalid emails stored in database
+- **Fix:** Added check: `if (email.contains("..")) return false;`
+- **File:** `Utility.isValidEmail()`
+
+#### Bug #3: Phone Validation
+- **Problem:** Accepted phone numbers with too few digits (123-456)
+- **Impact:** Invalid phone numbers stored
+- **Fix:** Added digit count validation: `digitCount >= 7 && digitCount <= 15`
+- **File:** `Utility.isValidPhone()`
+
+#### Bug #4: Code Validation
+- **Problem:** Accepted lowercase course codes (cs101)
+- **Impact:** Inconsistent code formatting
+- **Fix:** Added lowercase rejection: `if (code.matches(".*[a-z].*")) return false;`
+- **File:** `Utility.isValidCode()`
+
+#### Bug #5: Test Expectations
+- **Problem:** Test expected auto-conversion of lowercase codes
+- **Impact:** Test failure vs. strict validation policy
+- **Fix:** Updated test to expect rejection of lowercase codes
+- **File:** `UtilityTest.testCodeCaseConversion()`
+
+### Running Tests
+
+```batch
+# Windows
+.\run-tests.bat
+```
+
+The script automatically:
+1. Compiles source code from `src/**/*.java`
+2. Compiles test code from `test/**/*.java`
+3. Executes all JUnit tests
+4. Displays results with pass/fail statistics
+
+### Test Directory Structure
+
+```
+SoftDev_UCMS/
+├── src/                                    # Production code
+│   ├── UserManagement/
+│   │   ├── Student.java                    # TESTED ✅
+│   │   └── User.java                       # FIXED 🔧
+│   ├── CourseManagement/
+│   │   └── Assessment.java                 # TESTED ✅
+│   └── Utilities/
+│       └── Utility.java                    # TESTED ✅ + FIXED 🔧
+├── test/                                   # Test code
+│   ├── UserManagement/
+│   │   └── StudentTest.java               # 16 tests ✅
+│   ├── CourseManagement/
+│   │   └── AssessmentTest.java            # 24 tests ✅
+│   └── Utilities/
+│       └── UtilityTest.java               # 78 tests ✅
+├── lib/
+│   └── junit-platform-console-standalone-1.10.1.jar
+├── out/                                    # Compiled source
+├── test-out/                               # Compiled tests
+├── run-tests.bat                           # Test execution script
+└── TEST_RESULTS.md                         # Detailed test documentation
+```
+
+### Test Results History
+
+#### Initial Test Run (Before Fixes)
+- ✅ **Tests Passed:** 113/118 (95.8%)
+- ❌ **Tests Failed:** 5/118 (4.2%)
+- ⏱️ **Execution Time:** 469ms
+
+#### Final Test Run (After Fixes)
+- ✅ **Tests Passed:** 118/118 (100%) 🎉
+- ❌ **Tests Failed:** 0/118 (0%)
+- ⏱️ **Execution Time:** 388ms
+
+### Test Execution Screenshots
+
+**Figure 1: Test Setup and StudentTest Execution**
+![Test Setup and StudentTest](assets/test_results1.png)
+*The test framework initializes, compiles source and test code, then executes 16 StudentTest cases covering student entity creation, unique ID generation, property management, and special character support (Mary-Jane, O'Brien, St. James).*
+
+**Figure 2: UtilityTest Execution (Part 1)**
+![UtilityTest Validation Testing](assets/test_results2.png)
+*Comprehensive validation testing with 78 parameterized tests covering email formats, phone numbers, names with special characters, dates, and code formats. Tests include edge cases like double-dot emails, short phone numbers, and lowercase code rejection.*
+
+**Figure 3: UtilityTest Execution (Part 2) and AssessmentTest**
+![UtilityTest and AssessmentTest](assets/test_results3.png)
+*Continuation of validation tests for phone numbers, emails, and codes, followed by 24 AssessmentTest cases covering grading, average marks calculation, pass rate computation, and large dataset performance testing.*
+
+**Figure 4: Final Test Results Summary**
+![Test Results Summary](assets/test_results4.png)
+*Complete test execution summary showing perfect results: 118 tests found, 118 tests started, 118 tests successful, 0 tests failed. Total execution time: 388ms. All 16 containers executed successfully across 3 test classes.*
+
+### Benefits of Unit Testing
+
+1. **Early Bug Detection:** Discovered 5 production bugs before deployment
+2. **Code Confidence:** 100% test pass rate validates core functionality
+3. **Regression Prevention:** Tests prevent future code changes from breaking features
+4. **Documentation:** Tests serve as living documentation of expected behavior
+5. **Refactoring Safety:** Tests enable confident code improvements
+
+### Future Testing Plans
+
+#### Untested Components
+- ⏳ Lecturer entity and operations
+- ⏳ Course entity and management
+- ⏳ Module entity functionality
+- ⏳ Management modules (CRUD operations)
+- ⏳ File I/O operations (profiles, outlines)
+- ⏳ Authentication and authorization
+- ⏳ Integration tests (component interactions)
+
+#### Planned Enhancements
+1. Create `LecturerTest.java` (test lecturer-specific functionality)
+2. Create `CourseTest.java` (test course management)
+3. Create `ModuleTest.java` (test module operations)
+4. Add integration tests (test end-to-end workflows)
+5. Add authentication tests (login/logout scenarios)
+6. Generate code coverage reports (JaCoCo)
+7. Implement continuous integration (CI) pipeline
+8. Add performance benchmarks
+9. Add stress testing for large datasets
+
+### Test Annotations Used
+
+- `@Test` - Marks test methods
+- `@DisplayName` - Human-readable test names
+- `@BeforeEach` - Setup before each test
+- `@ParameterizedTest` - Data-driven testing
+- `@ValueSource` - Provides parameter values
+- `@CsvSource` - CSV data for parameterized tests
+
+### Key Takeaways
+
+✅ **Testing Effectiveness:** Unit tests successfully identified real bugs in validation logic  
+✅ **Code Quality:** All bugs fixed, achieving 100% pass rate  
+✅ **Performance:** Fast execution (388ms) enables frequent testing  
+✅ **Robustness:** Assessment module maintained perfect pass rate throughout  
+✅ **Validation:** Stricter validation rules improve data integrity  
+✅ **Documentation:** Comprehensive test results documented in [TEST_RESULTS.md](TEST_RESULTS.md)
+
+> **💡 Pro Tip:** Run `.\run-tests.bat` before committing code changes to ensure no regressions!
 
 [↑ Back to Table of Contents](#table-of-contents)
 

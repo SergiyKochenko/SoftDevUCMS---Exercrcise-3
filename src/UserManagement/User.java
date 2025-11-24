@@ -85,12 +85,12 @@ public class User {
      * Sets the user's first name.
      *
      * @param firstname user's first name
-     * @throws IllegalArgumentException if firstname is null or contains non-letter characters
+     * @throws IllegalArgumentException if firstname is null or contains invalid characters
      */
     public void setFirstname(String firstname) {
-        if (firstname == null || !firstname.matches("[A-Za-z]+")) {
+        if (firstname == null || !firstname.matches("[A-Za-z\\s'.-]{2,50}")) {
             throw new IllegalArgumentException(
-                    "Firstname must contain only letters and cannot be null"
+                    "Firstname must contain only letters, spaces, hyphens, apostrophes, and periods (2-50 characters)"
             );
         }
         this.firstname = firstname;
@@ -104,12 +104,12 @@ public class User {
      * Sets the user's last name.
      *
      * @param lastname user's last name
-     * @throws IllegalArgumentException if lastname is null or contains non-letter characters
+     * @throws IllegalArgumentException if lastname is null or contains invalid characters
      */
     public void setLastname(String lastname) {
-        if (lastname == null || !lastname.matches("[A-Za-z]+")) {
+        if (lastname == null || !lastname.matches("[A-Za-z\\s'.-]{2,50}")) {
             throw new IllegalArgumentException(
-                    "Lastname must contain only letters and cannot be null"
+                    "Lastname must contain only letters, spaces, hyphens, apostrophes, and periods (2-50 characters)"
             );
         }
         this.lastname = lastname;
