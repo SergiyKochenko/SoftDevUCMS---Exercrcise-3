@@ -47,6 +47,10 @@
 ---
 
 ## Project Overview
+
+![UCMS Welcome Screen](assets/Maim_page_welcome.png)
+*Figure: UCMS application welcome screen with colorful ASCII art banner and role selection menu*
+
 The University Course Management System (UCMS) is a comprehensive Java-based application designed to manage students, lecturers, and courses within an educational institution. The system provides role-based access control with dedicated interfaces for Admins, Lecturers, and Students.
 
 [↑ Back to Table of Contents](#table-of-contents)
